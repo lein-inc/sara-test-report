@@ -1496,3 +1496,15 @@ const gender = [
 </script>
 </body>
 </html>
+
+/* ---- 解説動画とサイトBGMの衝突回避 ---- */
+(function(){
+  const v=document.querySelector('.vid video'), a=document.getElementById('bgmAudio'), btn=document.getElementById('bgmBtn');
+  if(!v||!a||!btn) return;
+  // 動画エリアのタップで「初回タップでBGM開始」を発火させない
+  document.querySelector('.vid').addEventListener('pointerdown', e=>e.stopPropagation());
+  let pausedByVideo=false;
+  v.addEventListener('play', ()=>{ if(!a.paused){ btn.click(); pausedByVideo=true; } });
+  const resume=()=>{ if(pausedByVideo){ pausedByVideo=false; btn.click(); } };
+  v.addEventListener('pause', resume); v.addEventListener('ended', resume);
+})();
