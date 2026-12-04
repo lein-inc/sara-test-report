@@ -676,6 +676,12 @@
   .plan h4{font-family:"DotGothic16",monospace;font-size:14px;color:#fff;margin-bottom:3px;text-shadow:1px 1px 0 var(--kpurple)}
   .plan p{font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink);line-height:1.75}
   .plan p b{color:var(--kyellow);font-weight:400}
+  /* ===== 解説動画 ===== */
+  .vid{margin:18px 0 6px;padding:14px 14px 12px;background:var(--kcard);border:3px solid var(--kyellow);box-shadow:var(--shadow-pixel)}
+  .vid-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .vid-tag{font-family:"DotGothic16",monospace;font-size:11px;color:var(--kdark);background:var(--kyellow);padding:3px 10px;border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);letter-spacing:.12em}
+  .vid-note{font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft)}
+  .vid video{display:block;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;background:#000;border:2px solid #fff}
   .c-score .mid{font-family:"DotGothic16",monospace;font-size:11px;color:var(--kink-soft)}
   .c-score .mid b{font-weight:400;color:var(--kyellow)}
 </style>
@@ -720,6 +726,14 @@
     <p class="who pixel-sm">三宿中学校　1年E組 12番　木村さら</p>
     <p style="margin-top:12px"><a href="../index.html" style="display:inline-block;font-family:'DotGothic16',monospace;font-size:11px;color:var(--kpurple);text-decoration:none;padding:4px 12px;border:2px solid var(--kpurple);box-shadow:var(--shadow-pixel-sm);background:rgba(168,85,247,.08);letter-spacing:.04em">← 目次にもどる</a></p>
   </header>
+
+  <!-- 解説動画 -->
+  <div class="vid rise">
+    <div class="vid-head"><span class="vid-tag">▶ 動画でざっくり 1分46秒</span><span class="vid-note">音が出るよ🔊</span></div>
+    <video controls playsinline preload="metadata" poster="../video/y1-t2-test_poster.jpg">
+      <source src="../video/y1-t2-test.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <!-- HERO: 期末 -->
   <div class="hero pixel-card-pink rise">
