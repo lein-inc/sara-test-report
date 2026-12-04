@@ -1493,10 +1493,6 @@ const gender = [
     root.appendChild(card);
   });
 })();
-</script>
-</body>
-</html>
-
 /* ---- 解説動画とサイトBGMの衝突回避 ---- */
 (function(){
   const v=document.querySelector('.vid video'), a=document.getElementById('bgmAudio'), btn=document.getElementById('bgmBtn');
@@ -1508,3 +1504,6 @@ const gender = [
   const resume=()=>{ if(pausedByVideo){ pausedByVideo=false; btn.click(); } };
   v.addEventListener('pause', resume); v.addEventListener('ended', resume);
 })();
+</script>
+</body>
+</html>
