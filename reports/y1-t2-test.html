@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>さらちゃんのテスト分析｜中1・2学期（中間・期末）</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="bingbot" content="noindex,nofollow,noarchive,nosnippet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kpink:#FF2D78;
+    --kpink-deep:#C8195A;
+    --kpurple:#A855F7;
+    --kyellow:#FDE047;
+    --kgreen:#10B981;
+    --kblue:#60A5FA;
+    --kdark:#0f0f23;
+    --kdark2:#15153a;
+    --kcard:#1a1a3e;
+    --kcard2:#222252;
+    --kborder:#4a4a6a;
+    --kink:#f0e9ff;
+    --kink-soft:#a5a0c8;
+    --shadow-pixel:4px 4px 0 #000;
+    --shadow-pixel-lg:6px 6px 0 #000;
+    --shadow-pixel-sm:2px 2px 0 #000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+    background:var(--kdark);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(255,45,120,.12) 0, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(168,85,247,.12) 0, transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(253,224,71,.08) 0, transparent 40%);
+    background-attachment:fixed;
+    color:var(--kink);
+    line-height:1.75;
+    letter-spacing:.02em;
+    padding-bottom:48px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 16px}
+  .pixel{font-family:"DotGothic16",monospace;letter-spacing:.04em;text-shadow:2px 2px 0 rgba(0,0,0,.7)}
+  .pixel-sm{font-family:"DotGothic16",monospace;letter-spacing:.04em}
+
+  /* ===== Pixel base styles ===== */
+  .pixel-card{
+    background:var(--kcard);
+    border:3px solid #fff;
+    box-shadow:var(--shadow-pixel);
+    border-radius:0;
+  }
+  .pixel-card-pink{
+    background:var(--kcard);
+    border:3px solid var(--kpink);
+    box-shadow:var(--shadow-pixel);
+    border-radius:0;
+  }
+  .pixel-card-yellow{
+    background:var(--kcard);
+    border:3px solid var(--kyellow);
+    box-shadow:var(--shadow-pixel);
+    border-radius:0;
+  }
+  .pixel-card-purple{
+    background:var(--kcard);
+    border:3px solid var(--kpurple);
+    box-shadow:var(--shadow-pixel);
+    border-radius:0;
+  }
+  .pixel-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 12px;font-family:"DotGothic16",monospace;
+    font-size:11px;font-weight:700;border:2px solid #fff;
+    box-shadow:var(--shadow-pixel-sm);background:var(--kcard);
+    color:#fff;letter-spacing:.06em;
+  }
+  .pixel-chip.pink{border-color:var(--kpink);color:var(--kpink);background:rgba(255,45,120,.12)}
+  .pixel-chip.purple{border-color:var(--kpurple);color:var(--kpurple);background:rgba(168,85,247,.12)}
+  .pixel-chip.yellow{border-color:var(--kyellow);color:var(--kyellow);background:rgba(253,224,71,.1)}
+  .pixel-chip.green{border-color:var(--kgreen);color:var(--kgreen);background:rgba(16,185,129,.1)}
+  .pixel-chip.blue{border-color:var(--kblue);color:var(--kblue);background:rgba(96,165,250,.1)}
+
+  /* ===== Animations ===== */
+  @keyframes pixel-blink{0%,100%{opacity:1}50%{opacity:.45}}
+  @keyframes pixel-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes pixel-sparkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes star-pop{0%{opacity:0;transform:scale(0) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(180deg)}100%{opacity:0;transform:scale(.4) rotate(360deg)}}
+  @keyframes rabbit-dance{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-4px) rotate(5deg)}50%{transform:translateY(-2px) rotate(-2deg)}75%{transform:translateY(-6px) rotate(4deg)}}
+  @keyframes rabbit-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes rabbit-spin{
+    0%{transform:translateY(0) rotateY(0deg) scale(1)}
+    25%{transform:translateY(-8px) rotateY(180deg) scale(.95)}
+    50%{transform:translateY(-12px) rotateY(360deg) scale(1)}
+    75%{transform:translateY(-8px) rotateY(540deg) scale(.95)}
+    100%{transform:translateY(0) rotateY(720deg) scale(1)}
+  }
+  @keyframes rabbit-spin-z{
+    0%{transform:rotate(0deg)}
+    100%{transform:rotate(360deg)}
+  }
+
+  .blink{animation:pixel-blink 1s steps(2,end) infinite}
+  .float{animation:pixel-float 3s ease-in-out infinite}
+  .rise{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}
+  .dance-rabbit{animation:rabbit-spin 2.4s ease-in-out infinite;transform-style:preserve-3d}
+  .hop-rabbit{animation:rabbit-spin-z 3s linear infinite}
+  .spin3d{animation:rabbit-spin 2.4s ease-in-out infinite;transform-style:preserve-3d}
+  .spin2d{animation:rabbit-spin-z 3.6s linear infinite}
+
+  /* ===== Header ===== */
+  header{padding:34px 0 12px;text-align:center;position:relative}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"DotGothic16",monospace;font-size:11px;
+    color:var(--kpurple);letter-spacing:.18em;
+  }
+  .eyebrow::before,.eyebrow::after{content:"★";color:var(--kyellow);font-size:10px}
+  header h1{
+    font-family:"DotGothic16",monospace;font-weight:400;font-size:30px;
+    margin-top:14px;letter-spacing:.05em;
+    color:#fff;
+    text-shadow:3px 3px 0 var(--kpink),6px 6px 0 rgba(0,0,0,.8);
+    line-height:1.3;
+  }
+  header h1 .pink{color:var(--kpink);text-shadow:3px 3px 0 #000}
+  .who{
+    font-family:"DotGothic16",monospace;font-size:11.5px;
+    color:var(--kink-soft);margin-top:14px;letter-spacing:.06em;
+  }
+
+  /* Rabbit area */
+  .rabbit-stage{
+    position:relative;display:flex;flex-direction:column;align-items:center;
+    margin:14px auto 18px;gap:12px;
+  }
+  .rabbit-wrap{
+    position:relative;width:88px;height:132px;
+    display:flex;align-items:flex-end;justify-content:center;
+    overflow:visible;
+  }
+  .rabbit-stage svg{display:block;image-rendering:pixelated;shape-rendering:crispEdges}
+  #rabbit-hero{
+    transition:transform .15s ease-out;
+  }
+  .rabbit-bubble{
+    position:relative;background:var(--kcard);color:var(--kyellow);
+    padding:14px 20px;font-family:"DotGothic16",monospace;font-size:22px;
+    border:3px solid var(--kyellow);box-shadow:var(--shadow-pixel);
+    line-height:1.4;letter-spacing:.04em;text-align:center;font-weight:400;
+    text-shadow:2px 2px 0 #000;
+  }
+  .rabbit-bubble.big{font-size:26px;padding:18px 24px;letter-spacing:.06em}
+  .rabbit-bubble .pink{color:var(--kpink);text-shadow:2px 2px 0 #000}
+  .rabbit-bubble .white{color:#fff;text-shadow:2px 2px 0 #000}
+  .rabbit-bubble::after{
+    content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    width:0;height:0;border:7px solid transparent;
+    border-bottom-color:var(--kyellow);
+  }
+  .rabbit-bubble::before{
+    content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);
+    width:0;height:0;border:7px solid transparent;
+    border-bottom-color:var(--kcard);z-index:1;
+  }
+  @media (max-width:480px){
+    .rabbit-bubble{font-size:18px}
+    .rabbit-bubble.big{font-size:21px;padding:14px 18px}
+  }
+  /* star burst overlay */
+  .star-burst{position:absolute;inset:0;pointer-events:none;overflow:visible}
+  .star-burst .s{position:absolute;left:50%;top:42%;image-rendering:pixelated;shape-rendering:crispEdges}
+  @keyframes star-pop2{
+    0%{opacity:0;transform:scale(0) rotate(0deg) translate(0,0)}
+    25%{opacity:1;transform:scale(1.6) rotate(90deg) translate(var(--sx),var(--sy))}
+    50%{opacity:1;transform:scale(1) rotate(180deg) translate(var(--sx),var(--sy))}
+    100%{opacity:0;transform:scale(.3) rotate(360deg) translate(calc(var(--sx)*2),calc(var(--sy)*2))}
+  }
+
+  /* sparkle dots */
+  .sparkle{position:absolute;color:var(--kyellow);font-size:14px;animation:pixel-sparkle 2s steps(6) infinite}
+  .sparkle.s1{top:8%;left:8%}
+  .sparkle.s2{top:14%;right:10%;animation-delay:.4s}
+  .sparkle.s3{top:62%;left:5%;color:var(--kpink);animation-delay:.8s}
+  .sparkle.s4{top:50%;right:6%;color:var(--kpurple);animation-delay:1.2s}
+
+  /* ===== Hero ===== */
+  .hero{
+    margin-top:22px;padding:26px 20px 22px;position:relative;text-align:center;
+  }
+  .hero-tag{
+    display:inline-block;
+    font-family:"DotGothic16",monospace;font-size:12px;color:var(--kpink);
+    letter-spacing:.14em;margin-bottom:2px;
+  }
+  .bignum{
+    font-family:"DotGothic16",monospace;font-weight:400;
+    font-size:108px;line-height:.95;margin:8px 0 10px;
+    color:var(--kyellow);
+    text-shadow:5px 5px 0 var(--kpink),10px 10px 0 rgba(0,0,0,.8);
+    letter-spacing:.02em;text-align:center;
+    display:block;
+  }
+  .bignum .roul{color:var(--kyellow);font-size:inherit}
+  .bignum .unit{font-size:36px;margin-left:8px;color:#fff;text-shadow:3px 3px 0 #000;vertical-align:10px}
+  .hero .sub{font-size:13px;color:var(--kink-soft);font-family:"DotGothic16",monospace;text-align:center}
+  .hero .sub b{color:var(--kyellow);font-weight:400}
+  .hero .rankbig, .hero .girls-rank, .hero .strip{text-align:left}
+  @media (max-width:480px){
+    .bignum{font-size:84px;text-shadow:4px 4px 0 var(--kpink),8px 8px 0 rgba(0,0,0,.8)}
+    .bignum .unit{font-size:28px;vertical-align:8px}
+  }
+
+  .rankbig{
+    display:flex;align-items:baseline;gap:10px;margin-top:18px;
+    padding:14px 16px;background:linear-gradient(135deg,rgba(255,45,120,.2),rgba(168,85,247,.2));
+    border:3px solid var(--kpink);box-shadow:var(--shadow-pixel-sm);
+  }
+  .rankbig .lab{font-family:"DotGothic16",monospace;font-size:11px;font-weight:700;color:var(--kpink);letter-spacing:.1em}
+  .rankbig .num{font-family:"DotGothic16",monospace;font-size:30px;color:#fff;line-height:1;text-shadow:2px 2px 0 var(--kpink-deep)}
+  .rankbig .num small{font-size:14px;margin-left:2px;color:var(--kink)}
+  .rankbig .of{font-family:"DotGothic16",monospace;font-size:11px;color:var(--kink-soft);margin-left:auto}
+
+  .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+  /* ===== Roulette ===== */
+  .roul{
+    display:inline-block;
+    font-variant-numeric:tabular-nums;
+    font-feature-settings:"tnum";
+  }
+  .roul.spinning{
+    animation:pixel-blink .12s steps(2,end) infinite;
+    color:var(--kyellow);
+  }
+
+  /* ===== Girls rank highlight ===== */
+  .girls-rank{
+    margin-top:22px;padding:16px 14px 14px;text-align:center;
+    background:
+      repeating-linear-gradient(45deg,rgba(255,45,120,.1) 0 10px,transparent 10px 20px),
+      linear-gradient(160deg,rgba(168,85,247,.15),rgba(255,45,120,.15));
+    border:3px solid var(--kpink);
+    box-shadow:4px 4px 0 #000, 0 0 0 4px var(--kyellow), 7px 7px 0 4px #000;
+    position:relative;
+  }
+  .gr-eyebrow{
+    display:inline-block;font-family:"DotGothic16",monospace;font-size:10.5px;
+    color:var(--kdark);background:var(--kyellow);
+    padding:3px 11px;border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+    letter-spacing:.16em;margin-bottom:8px;
+  }
+  .gr-lead{
+    font-family:"DotGothic16",monospace;font-size:13px;color:#fff;margin-bottom:4px;
+  }
+  .gr-bignum{
+    font-family:"DotGothic16",monospace;font-size:54px;line-height:1;
+    color:var(--kyellow);
+    text-shadow:3px 3px 0 var(--kpink),6px 6px 0 #000;
+    letter-spacing:.04em;margin:6px 0 8px;
+  }
+  .gr-bignum small{font-size:22px;margin-left:4px;color:#fff;text-shadow:2px 2px 0 #000}
+  .gr-foot{
+    font-family:"DotGothic16",monospace;font-size:12px;color:#fff;letter-spacing:.04em;
+  }
+  .gr-foot b{color:var(--kpink);font-weight:400;font-size:14px}
+  @media (max-width:480px){
+    .gr-bignum{font-size:46px}
+  }
+
+  .strip{margin-top:24px}
+  .strip-label{
+    font-family:"DotGothic16",monospace;font-size:10.5px;
+    color:var(--kink-soft);margin-bottom:10px;
+    display:flex;justify-content:space-between;letter-spacing:.05em;
+  }
+  .track{display:flex;align-items:flex-end;gap:4px;height:60px}
+  .seg{flex:1;background:var(--kpurple);border:2px solid #fff;border-bottom:0;position:relative;image-rendering:pixelated}
+  .seg.me{background:var(--kpink);box-shadow:0 0 12px rgba(255,45,120,.7)}
+  .seg .flag{
+    position:absolute;top:-26px;left:50%;transform:translateX(-50%);
+    font-family:"DotGothic16",monospace;font-size:10px;font-weight:700;
+    color:#fff;background:var(--kpink);padding:3px 7px;
+    border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+    white-space:nowrap;
+  }
+  .axis{display:flex;justify-content:space-between;font-family:"DotGothic16",monospace;font-size:10px;color:var(--kink-soft);margin-top:8px;letter-spacing:.05em}
+
+  /* ===== Section heading ===== */
+  section{margin-top:38px}
+  .sec-head{
+    display:flex;align-items:baseline;gap:10px;margin-bottom:6px;padding-left:4px;
+  }
+  .sec-head h2{
+    font-family:"DotGothic16",monospace;font-weight:400;font-size:20px;
+    letter-spacing:.04em;color:#fff;
+    text-shadow:2px 2px 0 var(--kpurple);
+  }
+  .sec-head h2::before{content:"▸ ";color:var(--kyellow)}
+  .sec-head .en{font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft);letter-spacing:.18em;text-transform:uppercase}
+  .sec-note{font-size:12.5px;color:var(--kink-soft);margin:4px 0 16px;padding-left:4px;font-family:"DotGothic16",monospace;line-height:1.7}
+  .sec-note b{color:var(--kpink);font-weight:400}
+
+  .legend{
+    display:flex;gap:14px;font-family:"DotGothic16",monospace;font-size:11px;
+    color:var(--kink-soft);margin:0 0 14px;padding-left:4px;flex-wrap:wrap;letter-spacing:.04em;
+  }
+  .legend i{display:inline-block;width:11px;height:11px;border:2px solid #fff;margin-right:5px;vertical-align:-1px}
+
+  /* ===== Subject card ===== */
+  .card{
+    padding:16px 16px 14px;margin-bottom:14px;
+    background:var(--kcard);border:3px solid #fff;box-shadow:var(--shadow-pixel);
+  }
+  .c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .c-name{
+    font-family:"DotGothic16",monospace;font-size:16px;color:#fff;
+    text-shadow:2px 2px 0 var(--kpurple);
+  }
+  .c-rank{
+    font-family:"DotGothic16",monospace;font-size:10.5px;font-weight:700;
+    color:var(--kpink);background:rgba(255,45,120,.15);
+    padding:4px 10px;border:2px solid var(--kpink);white-space:nowrap;letter-spacing:.05em;
+  }
+  .c-rank.mid{color:var(--kyellow);background:rgba(253,224,71,.12);border-color:var(--kyellow)}
+  .c-rank.soft{color:var(--kink-soft);background:rgba(255,255,255,.05);border-color:var(--kborder)}
+  .c-score{display:flex;align-items:baseline;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+  .c-score .pt{
+    font-family:"DotGothic16",monospace;font-size:30px;line-height:1;color:var(--kyellow);
+    text-shadow:2px 2px 0 var(--kpink),4px 4px 0 #000;
+  }
+  .c-score .pt small{font-size:13px;margin-left:2px;color:#fff;text-shadow:1px 1px 0 #000}
+  .c-score .avg{font-family:"DotGothic16",monospace;font-size:11px;color:var(--kink-soft)}
+  .c-score .gap{font-family:"DotGothic16",monospace;font-size:11px;font-weight:700;color:var(--kgreen)}
+  .c-score .srank{
+    margin-left:auto;font-family:"DotGothic16",monospace;font-size:11px;
+    color:var(--kpink);background:rgba(255,45,120,.15);
+    padding:4px 9px;border:2px solid var(--kpink);white-space:nowrap;
+  }
+
+  .mini{position:relative}
+  .mbars{display:flex;align-items:flex-end;gap:3px;height:54px;position:relative;z-index:1}
+  .mbars .b{flex:1;background:var(--kpurple);border:1.5px solid #fff;border-bottom:0;min-height:3px}
+  .mbars .b.me{background:var(--kpink);box-shadow:0 0 10px rgba(255,45,120,.6)}
+  .avgline{position:absolute;top:-4px;bottom:18px;width:0;border-left:2px dashed var(--kblue);z-index:2}
+  .avgline span{
+    position:absolute;top:-4px;left:5px;font-family:"DotGothic16",monospace;
+    font-size:9.5px;color:var(--kblue);white-space:nowrap;font-weight:700;
+  }
+  .mfoot{display:flex;justify-content:space-between;font-family:"DotGothic16",monospace;font-size:9.5px;color:var(--kink-soft);margin-top:6px;letter-spacing:.05em}
+
+  /* ===== Analysis blocks ===== */
+  .ana{
+    background:var(--kcard);border:3px solid #fff;box-shadow:var(--shadow-pixel);
+    padding:4px 4px;
+  }
+  .item{display:flex;gap:14px;padding:16px 14px;border-bottom:2px dashed var(--kborder)}
+  .item:last-child{border-bottom:0}
+  .ic{
+    width:34px;height:34px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-family:"DotGothic16",monospace;font-size:16px;color:#fff;
+    border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+  }
+  .ic.g{background:var(--kgreen)}
+  .ic.r{background:var(--kpink)}
+  .ic.b{background:var(--kpurple)}
+  .item h3{
+    font-family:"DotGothic16",monospace;font-size:14.5px;color:#fff;margin-bottom:4px;
+    text-shadow:1px 1px 0 var(--kpurple);
+  }
+  .item p{font-size:13px;color:var(--kink);line-height:1.75;font-family:"DotGothic16",monospace}
+  .item .em{color:var(--kyellow);font-weight:700}
+
+  /* ===== Closing ===== */
+  .closing{
+    background:linear-gradient(160deg,var(--kcard),var(--kcard2));
+    border:3px solid var(--kyellow);
+    box-shadow:var(--shadow-pixel-lg);
+    padding:24px 22px;position:relative;
+  }
+  .closing h2{
+    font-family:"DotGothic16",monospace;font-size:18px;margin-bottom:10px;
+    color:var(--kyellow);text-shadow:2px 2px 0 var(--kpink);
+  }
+  .closing p{font-family:"DotGothic16",monospace;font-size:13.5px;color:var(--kink);line-height:1.9}
+  .closing p b{color:var(--kpink);font-weight:400}
+  .closing .sig{margin-top:16px;font-family:"DotGothic16",monospace;font-size:11px;color:var(--kink-soft);text-align:right}
+  .closing-rabbit{position:absolute;right:14px;top:-32px}
+
+  .foot{
+    font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft);
+    line-height:1.8;margin-top:28px;text-align:center;
+  }
+  .foot b{color:var(--kink)}
+
+  /* ===== Goal box (10位に入るためには) ===== */
+  .goal-box{
+    margin-top:20px;padding:16px 14px 14px;
+    background:rgba(168,85,247,.12);
+    border:3px solid var(--kpurple);box-shadow:var(--shadow-pixel-sm);
+  }
+  .goal-eyebrow{
+    font-family:"DotGothic16",monospace;font-size:11px;
+    color:var(--kpurple);letter-spacing:.12em;margin-bottom:4px;
+  }
+  .goal-title{
+    font-family:"DotGothic16",monospace;font-size:18px;color:#fff;
+    text-shadow:2px 2px 0 var(--kpurple);margin-bottom:8px;letter-spacing:.04em;
+  }
+  .goal-lead{
+    font-family:"DotGothic16",monospace;font-size:12.5px;color:var(--kink);
+    line-height:1.7;margin-bottom:10px;
+  }
+  .goal-lead b{color:var(--kyellow);font-weight:400}
+  .goal-list{
+    list-style:none;padding:0;margin:0 0 10px;
+    display:flex;flex-direction:column;gap:7px;
+  }
+  .goal-list li{
+    font-family:"DotGothic16",monospace;font-size:12px;color:#fff;
+    padding:7px 9px;background:var(--kdark2);border:2px dashed var(--kpurple);
+    line-height:1.5;
+  }
+  .goal-list b{color:var(--kyellow);font-weight:400;font-size:13px}
+  .g-tag{
+    display:inline-block;font-family:"DotGothic16",monospace;font-size:10.5px;
+    padding:2px 7px;border:2px solid;margin-right:6px;letter-spacing:.04em;
+  }
+  .g-tag.pink{color:var(--kpink);border-color:var(--kpink);background:rgba(255,45,120,.1)}
+  .g-tag.yellow{color:var(--kyellow);border-color:var(--kyellow);background:rgba(253,224,71,.1)}
+  .g-tag.purple{color:var(--kpurple);border-color:var(--kpurple);background:rgba(168,85,247,.1)}
+  .goal-foot{
+    font-family:"DotGothic16",monospace;font-size:13px;color:var(--kpink);
+    text-align:center;padding-top:8px;border-top:2px dotted var(--kborder);
+  }
+  .goal-foot b{color:var(--kyellow);font-weight:400;font-size:15px}
+
+  /* ===== Present box (ママのプレゼント) ===== */
+  .present-box{
+    margin-top:18px;padding:16px 14px;text-align:center;position:relative;
+    background:
+      repeating-linear-gradient(45deg,rgba(253,224,71,.08) 0 8px,transparent 8px 16px),
+      var(--kdark2);
+    border:3px solid var(--kyellow);box-shadow:var(--shadow-pixel-sm);
+  }
+  .present-ribbon{
+    position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    font-family:"DotGothic16",monospace;font-size:11px;
+    background:var(--kpink);color:#fff;padding:3px 12px;
+    border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+    letter-spacing:.12em;
+  }
+  .present-msg{
+    font-family:"DotGothic16",monospace;font-size:13.5px;color:#fff;
+    line-height:1.85;margin-top:6px;
+  }
+  .present-msg b{color:var(--kyellow);font-weight:400;font-size:14.5px;text-shadow:1.5px 1.5px 0 var(--kpink)}
+  .present-sub{font-size:11.5px;color:var(--kpink);display:inline-block;margin-top:4px;animation:pixel-blink 1.4s steps(2,end) infinite}
+
+  /* ===== TOP10 celebration ===== */
+  .top10{
+    margin-top:32px;padding:28px 18px 22px;text-align:center;
+    background:
+      repeating-linear-gradient(45deg,rgba(255,45,120,.08) 0 12px,transparent 12px 24px),
+      linear-gradient(160deg,var(--kcard2),var(--kcard));
+    border:3px solid var(--kpink);
+    box-shadow:6px 6px 0 #000,0 0 0 6px var(--kyellow),9px 9px 0 6px #000;
+    position:relative;
+  }
+  .top10-deco-l,.top10-deco-r{
+    position:absolute;top:10px;font-family:"DotGothic16",monospace;font-size:22px;
+    color:var(--kyellow);text-shadow:2px 2px 0 var(--kpink);
+    animation:pixel-sparkle 1.6s steps(6) infinite;
+  }
+  .top10-deco-l{left:14px}
+  .top10-deco-r{right:14px;animation-delay:.5s}
+  .top10-badge{
+    display:inline-block;font-family:"DotGothic16",monospace;font-size:11px;
+    color:var(--kdark);background:var(--kyellow);
+    padding:5px 14px;border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+    letter-spacing:.18em;margin-bottom:12px;
+  }
+  .top10-title{
+    font-family:"DotGothic16",monospace;font-size:32px;color:var(--kyellow);
+    text-shadow:3px 3px 0 var(--kpink),6px 6px 0 #000;
+    letter-spacing:.04em;line-height:1.2;
+    animation:pixel-blink 1.2s steps(2,end) infinite;
+  }
+  .top10-sub{
+    margin-top:10px;font-family:"DotGothic16",monospace;font-size:13px;color:#fff;
+  }
+  .top10-sub b{color:var(--kpink);font-weight:400}
+
+  /* ===== Gender section ===== */
+  .gcard{
+    background:var(--kcard);border:3px solid #fff;box-shadow:var(--shadow-pixel);
+    padding:14px 16px;margin-bottom:12px;
+  }
+  .g-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .g-name{font-family:"DotGothic16",monospace;font-size:15px;color:#fff;text-shadow:1.5px 1.5px 0 var(--kpurple)}
+  .g-lead{
+    font-family:"DotGothic16",monospace;font-size:10.5px;font-weight:700;
+    padding:4px 10px;white-space:nowrap;border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+  }
+  .g-lead.f{background:var(--kpink);color:#fff;border-color:#fff}
+  .g-lead.m{background:var(--kblue);color:#fff;border-color:#fff}
+  .dbar{position:relative;height:14px;background:var(--kdark2);border:2px solid #fff;margin:6px 0 12px}
+  .dcenter{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--kyellow);transform:translateX(-50%);z-index:2}
+  .dfill{position:absolute;top:0;bottom:0;z-index:1}
+  .dfill.f{background:var(--kpink)}
+  .dfill.m{background:var(--kblue)}
+  .g-stats{display:flex;gap:6px;flex-wrap:wrap;font-family:"DotGothic16",monospace;font-size:11.5px}
+  .g-stats .chip{padding:3px 9px;font-weight:700;background:var(--kdark2);border:2px solid var(--kborder);color:#fff}
+  .g-stats .chip.m{color:var(--kblue);border-color:var(--kblue)}
+  .g-stats .chip.f{color:var(--kpink);border-color:var(--kpink)}
+  .g-stats .chip.s{background:rgba(253,224,71,.14);color:var(--kyellow);border-color:var(--kyellow)}
+
+  /* ===== Floating rabbits ===== */
+  .float-rabbit{position:fixed;pointer-events:none;z-index:5;opacity:.85}
+  .float-rabbit.fr1{bottom:24px;left:16px}
+  .float-rabbit.fr2{top:120px;right:14px}
+  @media (max-width:520px){
+    .float-rabbit.fr2{display:none}
+  }
+
+  /* ===== BGM toggle button ===== */
+  .bgm-btn{
+    position:fixed;top:14px;right:14px;z-index:50;
+    width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+    background:var(--kcard);border:3px solid #fff;box-shadow:var(--shadow-pixel);
+    cursor:pointer;font-family:"DotGothic16",monospace;font-size:11px;
+    color:var(--kyellow);padding:0;letter-spacing:.04em;
+    transition:transform .05s,box-shadow .05s;
+  }
+  .bgm-btn:active{transform:translate(2px,2px);box-shadow:var(--shadow-pixel-sm)}
+  .bgm-btn.on{border-color:var(--kpink);color:var(--kpink)}
+  .bgm-btn svg{display:block;shape-rendering:crispEdges}
+  .bgm-btn .label{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--kink-soft);white-space:nowrap}
+  .bgm-hint{
+    position:fixed;top:68px;right:14px;z-index:50;
+    background:#fff;color:var(--kdark);
+    padding:6px 10px;font-family:"DotGothic16",monospace;font-size:10.5px;
+    border:2px solid var(--kdark);box-shadow:var(--shadow-pixel-sm);
+    animation:pixel-blink 1.4s steps(2,end) infinite;
+  }
+  .bgm-hint::after{
+    content:"";position:absolute;top:-7px;right:14px;
+    width:0;height:0;border:6px solid transparent;border-bottom-color:var(--kdark);
+  }
+
+  /* ===== TOC (レポート一覧) ===== */
+  .toc{
+    margin:22px 0 8px;padding:18px 16px 14px;
+    background:
+      repeating-linear-gradient(45deg,rgba(168,85,247,.06) 0 10px,transparent 10px 20px),
+      var(--kcard);
+    border:3px solid var(--kpurple);
+    box-shadow:var(--shadow-pixel);
+    position:relative;
+  }
+  .toc-eyebrow{
+    display:inline-block;font-family:"DotGothic16",monospace;font-size:10.5px;
+    color:#fff;background:var(--kpurple);
+    padding:3px 10px;border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+    letter-spacing:.16em;margin-bottom:10px;
+  }
+  .toc-title{
+    font-family:"DotGothic16",monospace;font-size:18px;color:var(--kyellow);
+    text-shadow:2px 2px 0 var(--kpurple);letter-spacing:.04em;margin-bottom:10px;
+  }
+  .toc-note{
+    font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft);
+    line-height:1.7;margin-bottom:12px;
+  }
+  .toc-group{margin-top:14px}
+  .toc-group-title{
+    font-family:"DotGothic16",monospace;font-size:11px;color:var(--kpink);
+    letter-spacing:.12em;margin-bottom:6px;padding-bottom:3px;
+    border-bottom:2px dashed var(--kborder);
+  }
+  .toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+  .toc-list a{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 12px;text-decoration:none;
+    background:var(--kdark2);border:2px solid var(--kborder);
+    font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink);
+    letter-spacing:.02em;transition:transform .05s,box-shadow .05s;
+    box-shadow:var(--shadow-pixel-sm);
+  }
+  .toc-list a:active{transform:translate(2px,2px);box-shadow:none}
+  .toc-list a:hover{border-color:var(--kpink);color:#fff}
+  .toc-list .tag{
+    font-family:"DotGothic16",monospace;font-size:9.5px;letter-spacing:.06em;
+    padding:2px 7px;border:2px solid var(--kborder);color:var(--kink-soft);
+    background:var(--kdark);white-space:nowrap;
+  }
+  .toc-list .tag.here{color:var(--kdark);background:var(--kyellow);border-color:var(--kyellow)}
+  .toc-list .tag.new{color:#fff;background:var(--kpink);border-color:var(--kpink);animation:pixel-blink 1.4s steps(2,end) infinite}
+  .toc-list .tag.soon{color:var(--kink-soft);border-color:var(--kborder)}
+  .toc-list a.now{border-color:var(--kyellow);background:rgba(253,224,71,.08);color:#fff}
+  .toc-list a.new{border-color:var(--kpink);background:rgba(255,45,120,.08)}
+  .toc-list a.soon{opacity:.55;pointer-events:none;font-style:italic}
+  .toc-list a .name{flex:1}
+  .toc-list a .arrow{color:var(--kpink)}
+  .toc-list a.soon .arrow{color:var(--kink-soft)}
+
+  /* TOC bottom link (returning to top from page bottom) */
+  .toc-bottom{text-align:center;margin-top:22px}
+  .toc-bottom a{
+    display:inline-block;padding:6px 14px;
+    font-family:"DotGothic16",monospace;font-size:11px;color:var(--kpurple);
+    text-decoration:none;border:2px solid var(--kpurple);
+    background:rgba(168,85,247,.08);box-shadow:var(--shadow-pixel-sm);
+  }
+
+  /* misc */
+  @media (prefers-reduced-motion:no-preference){
+    .hero,.card,.ana,.closing,.gcard{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}
+  }
+
+  /* ===== 2学期版 追加 ===== */
+  .mid-card{margin-top:16px;padding:16px 16px 14px;background:var(--kcard);border:3px solid var(--kyellow);box-shadow:var(--shadow-pixel)}
+  .mid-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .mid-tag{display:inline-block;font-family:"DotGothic16",monospace;font-size:11px;color:var(--kdark);background:var(--kyellow);padding:3px 10px;border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);letter-spacing:.12em}
+  .mid-score{font-family:"DotGothic16",monospace;font-size:40px;line-height:1;color:var(--kyellow);text-shadow:3px 3px 0 var(--kpink),6px 6px 0 #000;margin:10px 0 6px}
+  .mid-score small{font-size:16px;color:#fff;text-shadow:2px 2px 0 #000;margin-left:4px}
+  .mid-sub{font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink-soft);line-height:1.8}
+  .mid-sub b{color:var(--kyellow);font-weight:400}
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:2px dashed var(--kborder)}
+  .vs .box{text-align:center;padding:10px 6px;background:var(--kdark2);border:2px solid var(--kborder)}
+  .vs .box.now{border-color:var(--kpink);background:rgba(255,45,120,.1)}
+  .vs .lab{font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft);letter-spacing:.08em}
+  .vs .val{font-family:"DotGothic16",monospace;font-size:26px;color:#fff;line-height:1.2;text-shadow:2px 2px 0 var(--kpurple)}
+  .vs .val small{font-size:11px;color:var(--kink-soft);margin-left:2px}
+  .vs .note{font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kyellow)}
+  .vs .arrow{font-family:"DotGothic16",monospace;font-size:22px;color:var(--kpink)}
+
+  /* 推移テーブル */
+  .trend{background:var(--kcard);border:3px solid #fff;box-shadow:var(--shadow-pixel);padding:6px 4px 4px;overflow-x:auto}
+  .trend table{width:100%;border-collapse:collapse;font-family:"DotGothic16",monospace;font-size:11px}
+  .trend th{font-weight:400;font-size:10px;color:var(--kink-soft);letter-spacing:.02em;padding:8px 3px;border-bottom:2px solid var(--kborder);text-align:center;white-space:nowrap}
+  .trend th:first-child{text-align:left}
+  .trend td{padding:9px 3px;border-bottom:2px dashed var(--kborder);text-align:center;color:var(--kink);white-space:nowrap}
+  .trend tr:last-child td{border-bottom:0}
+  .trend td:first-child{text-align:left;color:#fff;text-shadow:1px 1px 0 var(--kpurple);font-size:12px}
+  .trend td .d{display:block;font-size:9px;color:var(--kink-soft);letter-spacing:0}
+  .trend td.now{color:var(--kyellow);font-size:15px}
+  .trend td.now .d{color:var(--kink-soft)}
+  .trend td .d{line-height:1.35;margin-top:2px}
+  .trend .up{color:var(--kgreen)}
+  .trend .dn{color:var(--kpink)}
+  .trend .fl{color:var(--kink-soft)}
+  .trend td.ev{font-size:12px}
+  .trend tr.total td{background:rgba(253,224,71,.06)}
+  .trend-note{font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft);margin-top:10px;line-height:1.7;padding-left:4px}
+  .trend-note b{color:var(--kyellow);font-weight:400}
+
+  /* さら・ママの言葉 */
+  .quote{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .q{padding:12px 14px;border:2px dashed var(--kborder);background:var(--kdark2);font-family:"DotGothic16",monospace;font-size:12.5px;color:var(--kink);line-height:1.8}
+  .q .by{display:inline-block;font-size:10.5px;color:var(--kdark);background:var(--kyellow);padding:1px 8px;margin-bottom:4px;letter-spacing:.08em}
+  .q.mama .by{background:var(--kpink);color:#fff}
+
+  /* 勉強法カード */
+  .plan{display:flex;flex-direction:column;gap:10px}
+  .plan .p{display:flex;gap:12px;padding:14px;background:var(--kcard);border:3px solid #fff;box-shadow:var(--shadow-pixel-sm)}
+  .plan .wk{flex-shrink:0;width:52px;text-align:center;font-family:"DotGothic16",monospace;font-size:11px;color:var(--kdark);background:var(--kyellow);border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);padding:6px 2px;line-height:1.3;align-self:flex-start}
+  .plan .wk b{display:block;font-size:18px;font-weight:400}
+  .plan h4{font-family:"DotGothic16",monospace;font-size:14px;color:#fff;margin-bottom:3px;text-shadow:1px 1px 0 var(--kpurple)}
+  .plan p{font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink);line-height:1.75}
+  .plan p b{color:var(--kyellow);font-weight:400}
+  .c-score .mid{font-family:"DotGothic16",monospace;font-size:11px;color:var(--kink-soft)}
+  .c-score .mid b{font-weight:400;color:var(--kyellow)}
+</style>
+</head>
+<body id="top">
+
+<!-- BGM toggle -->
+<button id="bgmBtn" class="bgm-btn" aria-label="BGM ON/OFF">
+  <svg viewBox="0 0 7 8" width="22" height="24">
+    <g id="bgmNote"></g>
+  </svg>
+</button>
+<div id="bgmHint" class="bgm-hint">タップでBGM ♪</div>
+<audio id="bgmAudio" src="../bgm/chopsticks.mp3" loop preload="auto"></audio>
+
+<!-- floating rabbits (decorative) -->
+<div class="float-rabbit fr1" aria-hidden="true">
+  <svg width="56" height="84" viewBox="0 0 16 24" id="float-rabbit-template" class="spin2d"></svg>
+</div>
+<div class="float-rabbit fr2" aria-hidden="true">
+  <svg width="48" height="72" viewBox="0 0 16 24" id="float-rabbit-template2" class="spin3d"></svg>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✧</span>
+    <span class="sparkle s3">✦</span>
+    <span class="sparkle s4">✧</span>
+    <span class="eyebrow">REIWA 8 - 2ND TERM MID &amp; FINAL</span>
+    <h1>さらちゃんの<br><span class="pink">テスト分析</span><br><span style="font-size:18px;text-shadow:2px 2px 0 var(--kpurple)">中1・2学期（中間＋期末）</span></h1>
+
+    <div class="rabbit-stage">
+      <div class="rabbit-wrap">
+        <div class="star-burst" id="starBurst"></div>
+        <svg width="88" height="132" viewBox="0 0 16 24" id="rabbit-hero"></svg>
+      </div>
+      <div class="rabbit-bubble big"><span class="pink">2がっきも</span><br>おつかれさま！</div>
+    </div>
+
+    <p class="who pixel-sm">三宿中学校　1年E組 12番　木村さら</p>
+    <p style="margin-top:12px"><a href="../index.html" style="display:inline-block;font-family:'DotGothic16',monospace;font-size:11px;color:var(--kpurple);text-decoration:none;padding:4px 12px;border:2px solid var(--kpurple);box-shadow:var(--shadow-pixel-sm);background:rgba(168,85,247,.08);letter-spacing:.04em">← 目次にもどる</a></p>
+  </header>
+
+  <!-- HERO: 期末 -->
+  <div class="hero pixel-card-pink rise">
+    <span class="hero-tag">▶ 期末テスト　9教科 合計</span>
+    <div class="bignum"><span class="roul" data-target="656" data-duration="1800">000</span><span class="unit">点</span></div>
+    <p class="sub">学年平均 <b>486.4点</b>　＋169.6点</p>
+    <div class="rankbig">
+      <span class="lab">想定順位</span>
+      <span class="num">約<span class="roul" data-target="25" data-duration="2200" data-pad="2">00</span><small>位</small></span>
+      <span class="of">／ 約145人中</span>
+    </div>
+
+    <div class="girls-rank">
+      <span class="gr-eyebrow">★ FEMALE RANK ★</span>
+      <p class="gr-lead">女子の中でみると…</p>
+      <div class="gr-bignum">
+        約<span class="roul" data-target="10" data-duration="2600" data-pad="2">00</span><small>位</small>
+      </div>
+      <p class="gr-foot">女子<b>約57人</b>中　＝　<b>上位 約18%</b>　→ 女子では <b>TOP10 圏内</b>！</p>
+    </div>
+
+    <div class="pillrow">
+      <span class="pixel-chip pink">★ 学年 上位 約18%</span>
+      <span class="pixel-chip yellow">9教科 ぜんぶ平均超え</span>
+      <span class="pixel-chip purple">音楽 学年 約3位</span>
+    </div>
+
+    <div class="strip">
+      <div class="strip-label"><span>9教科 合計点の人数分布</span><span>さらの位置 →</span></div>
+      <div class="track" id="totalTrack"></div>
+      <div class="axis"><span>0点</span><span>450点</span><span>900点</span></div>
+    </div>
+  </div>
+
+  <!-- 中間テスト -->
+  <div class="mid-card rise">
+    <div class="mid-top">
+      <span class="mid-tag">▶ 中間テスト（5教科）</span>
+      <span class="pixel-chip yellow">想定 約36位 ／ 女子 約15位</span>
+    </div>
+    <div class="mid-score"><span class="roul" data-target="355" data-duration="1600">000</span><small>点</small></div>
+    <p class="mid-sub">学年平均 <b>277.1点</b>　＋77.9点　＝　上位 約25%<br>国語 82 ／ 数学 67 ／ 外国語 72 ／ 社会 58 ／ 理科 76</p>
+
+    <div class="vs">
+      <div class="box">
+        <div class="lab">中間（5教科）</div>
+        <div class="val">355<small>点</small></div>
+        <div class="note">平均＋77.9</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box now">
+        <div class="lab">期末（5教科）</div>
+        <div class="val">348<small>点</small></div>
+        <div class="note">平均＋76.0</div>
+      </div>
+    </div>
+    <p class="mid-sub" style="margin-top:10px">点数は −7 だけど、学年平均も −5.1。<b>平均との差はほぼ同じ</b>＝5教科の位置はキープ（想定 約36位 → 約35位）。女子内では 約15位 → <b>約12位</b> に上がってるよ。</p>
+  </div>
+
+  <!-- 推移 -->
+  <section>
+    <div class="sec-head"><h2>1学期からの流れ</h2><span class="en">TREND</span></div>
+    <p class="sec-note">1学期期末 → 2学期中間 → 2学期期末。点数の下に<b>「＋平均との差」と「想定順位」</b>を出してます。テストの難しさが毎回ちがうので、<b>差で見るのがフェア</b>。</p>
+    <div class="trend">
+      <table>
+        <thead><tr><th>教科</th><th>1学期<br>期末</th><th>2学期<br>中間</th><th>2学期<br>期末</th><th>流れ</th></tr></thead>
+        <tbody id="trendBody"></tbody>
+      </table>
+    </div>
+    <p class="trend-note">▶ 平均との差が<b>保てている</b>：国語・外国語・理科・技術家庭・美術。<br>▶ 平均との差が<b>縮んだ</b>：数学（＋13.6 → ＋2.5）・社会（＋28.3 → ＋6.8）・保健体育（＋21.0 → ＋8.1）。<br>▶ <b>ジャンプ</b>：音楽（＋28.6 → ＋45.2・学年 約3位！）</p>
+  </section>
+
+  <!-- 教科別（期末） -->
+  <section>
+    <div class="sec-head"><h2>期末テスト 教科ごとの結果</h2><span class="en">SUBJECTS</span></div>
+    <p class="sec-note">点数と、学年の中での位置。グラフは学年全体の人数分布で、<b>ピンク</b>がさらのいる帯です。</p>
+    <div class="legend">
+      <span><i style="background:var(--kpink)"></i>さらの位置</span>
+      <span><i style="background:var(--kpurple)"></i>学年全体（人数）</span>
+      <span><i style="background:var(--kblue)"></i>学年平均</span>
+    </div>
+    <div id="subjects"></div>
+  </section>
+
+  <!-- まとめ位置 -->
+  <section>
+    <div class="sec-head"><h2>合計でみた位置（期末）</h2><span class="en">TOTALS</span></div>
+    <p class="sec-note">3教科・5教科・9教科すべてで学年の上位4分の1に入ってます。女子内はどれも <b>TOP12 以内</b>。</p>
+    <div id="totals"></div>
+  </section>
+
+  <!-- 男子女子 -->
+  <section>
+    <div class="sec-head"><h2>男子と女子で見ると（期末）</h2><span class="en">BOYS / GIRLS</span></div>
+    <p class="sec-note">この学年は <b>男子約90人・女子約57人</b>。教科ごとの男女平均差（分布グラフからの推定）と、さらの<b>女子の中での順位</b>。</p>
+    <div class="legend">
+      <span><i style="background:var(--kblue)"></i>男子の平均が上</span>
+      <span><i style="background:var(--kpink)"></i>女子の平均が上</span>
+      <span>棒＝平均点の差</span>
+    </div>
+    <div id="gender"></div>
+  </section>
+
+  <!-- 良いところ -->
+  <section>
+    <div class="sec-head"><h2>ここがすごい！</h2><span class="en">STRENGTHS</span></div>
+    <div class="ana">
+      <div class="item">
+        <div class="ic g">★</div>
+        <div><h3>音楽 93点 — 学年トップ3！</h3>
+        <p>学年平均47.8点のなか、90点台はたった3人。<span class="em">女子では約2位</span>。1学期の79点から＋14、順位は約26位 → 約3位の大ジャンプ。コツコツ覚えて準備した成果が、いちばん大きく出た教科です。</p></div>
+      </div>
+      <div class="item">
+        <div class="ic g">★</div>
+        <div><h3>国語・美術はブレない上位10%</h3>
+        <p>国語<span class="em">84点（想定 約15位）</span>、美術<span class="em">80点（想定 約15位）</span>。1学期からずっと上位10%あたりをキープ。読む・書く・つくる力は、さらの安定した武器。</p></div>
+      </div>
+      <div class="item">
+        <div class="ic g">★</div>
+        <div><h3>理科と技術・家庭は上げてきた</h3>
+        <p>理科は中間76 → 期末<span class="em">80</span>（平均との差 ＋11.8 → ＋17.4）、技術・家庭は1学期66 → <span class="em">72</span>。「落ちた」だけじゃなく、<span class="em">ちゃんと伸びた教科もある</span>のが2学期のポイント。</p></div>
+      </div>
+      <div class="item">
+        <div class="ic g">★</div>
+        <div><h3>9教科ぜんぶ平均超え、3回連続</h3>
+        <p>1学期・中間・期末、すべてのテストで全教科が学年平均より上。<span class="em">大きく沈む教科がない</span>のは、毎回きちんと準備できている証拠。合計で学年上位18%、女子ではTOP10圏内です。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- さらとママの言葉 -->
+  <section>
+    <div class="sec-head"><h2>さらの反省＆ママのコメント</h2><span class="en">VOICES</span></div>
+    <p class="sec-note">結果表に書いてあった言葉。ここに<b>答えのヒント</b>が全部入ってる。</p>
+    <div class="quote">
+      <div class="q"><span class="by">中間・さら</span><br>計算ミスなど基本的なことができていなかった。</div>
+      <div class="q mama"><span class="by">中間・ママ</span><br>簡単な計算ミスなどの凡ミスを無くして点数を上げられるよう見直しと普段の学習習慣を!! もう次のテストに備えて、頑張ってね。</div>
+      <div class="q"><span class="by">期末・さら</span><br>前回よりも点数が落ちてしまったから、自分に合う勉強法を見つけて勉強したいです。</div>
+      <div class="q mama"><span class="by">期末・ママ</span><br>音楽、国語は健闘したけど他教科がふるわず残念。次回は3週間前からスタートだね。</div>
+    </div>
+  </section>
+
+  <!-- これから -->
+  <section>
+    <div class="sec-head"><h2>これから伸ばせるところ</h2><span class="en">NEXT</span></div>
+    <div class="ana">
+      <div class="item">
+        <div class="ic r">1</div>
+        <div><h3>数学 — いちばんの伸びしろ（3回連続で差が縮小）</h3>
+        <p>77 → 67 → 64点。平均との差は <span class="em">＋13.6 → ＋9.2 → ＋2.5</span> と、ほぼ平均ライン（想定 約76位）まで来てしまった。期末は90点台が20人・80点台が22人と上が厚いので、ここを取り返すと順位がいちばん動く。中間の反省「計算ミス」は期末でも直りきっていないので、<span class="em">まずは計算ミスだけをつぶす</span>のが近道。</p></div>
+      </div>
+      <div class="item">
+        <div class="ic r">2</div>
+        <div><h3>社会 — 覚える量で決まる教科</h3>
+        <p>72 → 58 → 54点。平均との差 <span class="em">＋28.3 → ＋6.8</span>。社会は「知ってるか知らないか」で点が決まるので、<span class="em">準備した時間がそのまま点になる</span>教科。3週間前スタートの効果が一番出やすい。</p></div>
+      </div>
+      <div class="item">
+        <div class="ic b">3</div>
+        <div><h3>保健体育 — 内申では2倍の重み</h3>
+        <p>87 → 63点（想定 約8位 → 約49位）。学年平均も66 → 54.9と下がっているので難しいテストでしたが、80点以上はたった5人。<span class="em">教科書とプリントの暗記で取れる教科</span>なので、社会と同じやり方で戻せます。実技4教科は都立の換算内申で2倍なので、ここは大事。</p></div>
+      </div>
+      <div class="item">
+        <div class="ic b">4</div>
+        <div><h3>外国語 — 位置はOK、点は戻したい</h3>
+        <p>91 → 72 → 66点。平均も65.6 → 42.7と急落していて、順位は<span class="em">上位16%（女子約10位）でキープ</span>。ただ点数そのものは25点落ちているので、<span class="em">単語と文法の基本を落とさない</span>ことで70点台後半に戻せる。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 自分に合う勉強法 -->
+  <section>
+    <div class="sec-head"><h2>「自分に合う勉強法」を作ろう</h2><span class="en">STUDY PLAN</span></div>
+    <p class="sec-note">さらが書いた「自分に合う勉強法を見つけたい」と、ママの「3週間前からスタート」を合体。<b>ひとりで静かにできる</b>やり方だけで組んでます。</p>
+    <div class="plan">
+      <div class="p">
+        <div class="wk">3週間前<b>W1</b></div>
+        <div><h4>範囲を知る・ワークを1周</h4>
+        <p>テスト範囲が出たら、まず<b>ワークを1周</b>（答えを見てOK、わからない所に印だけ）。社会・理科・保体は<b>教科書の太字を自分の言葉でノートに1行ずつ</b>。この週は「できない所を見つける週」。</p></div>
+      </div>
+      <div class="p">
+        <div class="wk">2週間前<b>W2</b></div>
+        <div><h4>印の所だけ2周目・計算ミスノート</h4>
+        <p>印をつけた所だけ<b>2周目</b>。数学は間違えた問題を<b>「計算ミスノート」</b>に写して、なぜ間違えたかを一言メモ（符号・くり上がり・写し間違い…）。自分のミスのクセが見えてくる。</p></div>
+      </div>
+      <div class="p">
+        <div class="wk">1週間前<b>W3</b></div>
+        <div><h4>一問一答＆本番のつもりで</h4>
+        <p>社会・保体・技家は<b>一問一答を声に出さず書いて</b>チェック。数学は計算ミスノートを見直してから、<b>時間を計って</b>1回分を解く。終わったら必ず<b>見直し5分</b>（ママの言葉どおり！）。</p></div>
+      </div>
+      <div class="p">
+        <div class="wk">ふだん<b>毎日</b></div>
+        <div><h4>10分だけの習慣</h4>
+        <p>テスト前じゃない日も、<b>数学の計算10問</b>か<b>英単語10個</b>を10分だけ。「普段の学習習慣」はこれで十分。タブレットの小テストや提出物を<b>期限より1日早く</b>出すのも、内申にはそのまま効きます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 総評 -->
+  <section>
+    <div class="closing">
+      <div class="closing-rabbit">
+        <svg width="56" height="84" viewBox="0 0 16 24" id="rabbit-closing" class="hop-rabbit"></svg>
+      </div>
+      <h2>★ そうひょう ★</h2>
+      <p>合計は728 → 656点で下がったけど、学年平均も36点下がっていて、<b>学年の上位18%・女子ではTOP10圏内</b>は守れている。しかも音楽は学年トップ3、理科と技術家庭は上げてきた。「ぜんぶ落ちた」わけじゃなく、<b>落ちたのは数学・社会・保健体育の3つだけ</b>で、どれも「準備した分だけ戻る」教科。<br><br>さら自身が「自分に合う勉強法を見つけたい」と書いたのが、2学期いちばんの収穫。その答えは上の<b>3週間プラン＋計算ミスノート</b>。3学期はこれで戻そう。よく頑張りました🌱</p>
+
+      <!-- 目標 -->
+      <div class="goal-box">
+        <p class="goal-eyebrow">▶ 3学期 学年末テストの目標</p>
+        <h3 class="goal-title">まず700点台にもどす → TOP10へ</h3>
+        <p class="goal-lead">いまの想定は <b>約25位</b>（656点）。<br><b>700点</b>で想定 約15〜18位、<b>740点</b>くらいでTOP10ゾーン。</p>
+        <ul class="goal-list">
+          <li><span class="g-tag pink">数学</span> 64 → <b>78</b>（＋14）／ 計算ミスノートで取りこぼしをゼロに</li>
+          <li><span class="g-tag yellow">社会</span> 54 → <b>68</b>（＋14）／ 3週間前から一問一答</li>
+          <li><span class="g-tag yellow">保健体育</span> 63 → <b>78</b>（＋15）／ 教科書・プリントの暗記で戻せる</li>
+          <li><span class="g-tag purple">外国語</span> 66 → <b>75</b>（＋9）／ 単語と文法の基本を落とさない</li>
+        </ul>
+        <p class="goal-foot">→ 合計 <b>708点くらい</b> ＝ 想定 TOP15〜18 ／ ここから音楽・国語が伸びれば <b>TOP10</b>！</p>
+      </div>
+
+      <!-- ママのプレゼント -->
+      <div class="present-box">
+        <div class="present-ribbon">🎁 SECRET</div>
+        <p class="present-msg">
+          おぼえてる…？<br>
+          <b>学年10位に入ったら、ママからビッグなプレゼント</b>の約束はまだ続いてるよ！<br>
+          <span class="present-sub">3学期がチャンス✨</span>
+        </p>
+      </div>
+
+      <p class="sig">— 2学期 中間・期末 テスト結果より</p>
+    </div>
+  </section>
+
+  <!-- TOP 10 ねらえセクション -->
+  <section>
+    <div class="top10">
+      <div class="top10-deco-l">★</div>
+      <div class="top10-deco-r">★</div>
+      <p class="top10-badge">NEXT GOAL ⇢ TOP 10</p>
+      <h2 class="top10-title">3学期は<br>700点台にもどす！</h2>
+      <p class="top10-sub">3週間前スタート＋計算ミスノートで<br><b>数学・社会・保体の3教科</b>をとりもどそう🐰</p>
+
+      <div class="rabbit-stage" style="margin-top:20px">
+        <div class="rabbit-wrap">
+          <div class="star-burst" id="starBurst2"></div>
+          <svg width="96" height="144" viewBox="0 0 16 24" id="rabbit-top10"></svg>
+        </div>
+        <div class="rabbit-bubble big"><span class="pink">おんがく3位！</span><br>つぎは すうがく だね〜</div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">
+    ※ 学校からは正式な順位は出ていません。<br>
+    「想定 約◯位」「上位◯%」「女子内 約◯位」は、<b>配布された人数分布グラフから推定した目安</b>です。<br>
+    （学年 約145人＝男子約90人・女子約57人。男女別の平均点も分布からの推定）<br>
+    実際の順位とは数番前後する場合があります。
+  </p>
+
+  <div style="text-align:center;margin-top:24px">
+    <a href="../index.html" style="display:inline-block;font-family:'DotGothic16',monospace;font-size:11px;color:var(--kpurple);text-decoration:none;padding:6px 14px;border:2px solid var(--kpurple);box-shadow:var(--shadow-pixel-sm);background:rgba(168,85,247,.08);letter-spacing:.04em">← 目次にもどる</a>
+  </div>
+
+</div>
+
+<script>
+/* =====================================================================
+   PIXEL RABBIT  (16x24 sprite based on eiken-pre2-drill Rabbit)
+   ===================================================================== */
+const RABBIT_COLORS = {
+  1:'#d4a574', 3:'#f5a0b5', 4:'#1a1a1a', 5:'#ffffff',
+  6:'#a06040', 7:'#ffb6c1', 8:'#f5ead6', 9:'#c47a7a'
+};
+const RABBIT_BASE = [
+  [0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0],
+  [0,0,0,1,1,1,1,0,0,1,1,1,1,0,0,0],
+  [0,0,0,1,3,3,1,0,0,1,3,3,1,0,0,0],
+  [0,0,0,1,3,3,1,0,0,1,3,3,1,0,0,0],
+  [0,0,0,1,3,3,1,0,0,1,3,3,1,0,0,0],
+  [0,0,0,1,1,1,1,0,0,1,1,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0],
+  [0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0],
+  [0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0],
+  [0,0,1,4,4,4,1,1,1,1,4,4,4,1,0,0],
+  [0,0,1,4,4,5,1,1,1,1,4,4,5,1,0,0],
+  [0,0,1,4,4,4,1,1,1,1,4,4,4,1,0,0],
+  [0,0,1,1,1,1,1,6,6,1,1,1,1,1,0,0],
+  [0,0,7,7,1,1,1,1,1,1,1,1,7,7,0,0],
+  [0,0,1,1,1,1,1,9,9,1,1,1,1,1,0,0],
+  [0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0],
+  [0,0,0,1,1,8,8,8,8,8,8,1,1,0,0,0],
+  [0,0,1,1,8,8,8,8,8,8,8,8,1,1,0,0],
+  [0,0,1,1,8,8,8,8,8,8,8,8,1,1,0,0],
+  [0,0,0,1,1,8,8,8,8,8,8,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0],
+  [0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0],
+  [0,0,0,1,1,1,0,0,0,0,1,1,1,0,0,0]
+];
+function applyFace(s, face){
+  if(face==='cheer'){
+    s[9]  = [0,0,1,1,4,1,1,1,1,1,1,4,1,1,0,0];
+    s[10] = [0,0,1,4,1,4,1,1,1,4,1,4,1,1,0,0];
+    s[11] = [0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0];
+  } else if(face==='wink'){
+    s[9]  = [0,0,1,1,4,1,1,1,1,1,4,4,4,1,0,0];
+    s[10] = [0,0,1,4,1,4,1,1,1,1,4,4,5,1,0,0];
+    s[11] = [0,0,1,1,1,1,1,1,1,1,4,4,4,1,0,0];
+  } else if(face==='excited'){
+    s[9]  = [0,0,1,1,4,1,1,1,1,1,1,4,1,1,0,0];
+    s[10] = [0,0,1,4,1,4,1,1,1,4,1,4,1,1,0,0];
+    s[11] = [0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0];
+    s[14] = [0,0,1,1,1,9,9,9,9,9,9,1,1,1,0,0];
+  } else if(face==='angry'){
+    s[9]  = [0,0,1,4,1,1,1,1,1,1,1,1,4,1,0,0];
+    s[10] = [0,0,1,1,4,1,1,1,1,1,1,4,1,1,0,0];
+    s[11] = [0,0,1,1,1,4,1,1,1,1,4,1,1,1,0,0];
+    s[14] = [0,0,1,1,1,1,9,9,9,9,1,1,1,1,0,0];
+  }
+}
+function applyPose(s, pose){
+  if(pose==='base') return s;
+  switch(pose){
+    case 'rightArm':
+      s[15][13]=1; s[14][14]=1; s[13][15]=1; break;
+    case 'leftArm':
+      s[15][2]=1; s[14][1]=1; s[13][0]=1; break;
+    case 'bothArms':
+      s[15][13]=1; s[15][2]=1;
+      s[14][14]=1; s[14][1]=1;
+      s[13][15]=1; s[13][0]=1;
+      s[22]=[0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0];
+      s[23]=[0,0,0,0,1,1,1,0,0,1,1,1,0,0,0,0];
+      break;
+    case 'rightKick':
+      s[22]=[0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0];
+      s[23]=[0,0,0,1,1,1,0,0,0,0,0,1,1,1,0,0]; break;
+    case 'leftKick':
+      s[22]=[0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0];
+      s[23]=[0,0,1,1,1,0,0,0,0,0,1,1,1,0,0,0]; break;
+    case 'stepRight':
+      s[22]=[0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0];
+      s[23]=[0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0]; break;
+    case 'stepLeft':
+      s[22]=[0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0];
+      s[23]=[0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0]; break;
+    case 'crouch':
+      s[22]=[0,0,0,1,1,1,0,0,0,0,1,1,1,0,0,0];
+      s[23]=[0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0]; break;
+    case 'spin':
+      for(let y=0;y<s.length;y++) s[y].reverse();
+      break;
+  }
+  return s;
+}
+function spriteToSVG(svg, sprite){
+  let p='';
+  sprite.forEach((row,y)=>row.forEach((c,x)=>{
+    if(c>0) p += `<rect x="${x}" y="${y}" width="1" height="1" fill="${RABBIT_COLORS[c]}"/>`;
+  }));
+  svg.innerHTML = p;
+}
+function staticRabbit(svgId, mood){
+  const svg=document.getElementById(svgId); if(!svg) return;
+  const s=RABBIT_BASE.map(r=>[...r]);
+  if(mood==='cheer'){applyFace(s,'cheer'); applyPose(s,'bothArms');}
+  else if(mood==='wink'){applyFace(s,'wink');}
+  spriteToSVG(svg,s);
+}
+
+/* ---- Dance sequence (ported from eiken-pre2-drill Rabbit.tsx) ---- */
+const DANCE_SEQUENCE = [
+  {pose:'rightArm', face:'wink',    t:'translateY(-4px) rotate(4deg)'},
+  {pose:'leftArm',  face:'wink',    t:'translateY(-4px) rotate(-4deg)'},
+  {pose:'stepRight',face:'cheer',   t:'translateY(0px) rotate(3deg)'},
+  {pose:'stepLeft', face:'cheer',   t:'translateY(0px) rotate(-3deg)'},
+  {pose:'crouch',   face:'excited', t:'translateY(4px) rotate(0deg)'},
+  {pose:'bothArms', face:'excited', t:'translateY(-12px) rotate(0deg)'},
+  {pose:'base',     face:'cheer',   t:'translateY(2px) rotate(0deg)'},
+  {pose:'rightKick',face:'cheer',   t:'translateY(0px) rotate(5deg)'},
+  {pose:'leftKick', face:'cheer',   t:'translateY(0px) rotate(-5deg)'},
+  {pose:'bothArms', face:'excited', t:'translateY(-6px) rotate(0deg)'},
+  {pose:'spin',     face:'cheer',   t:'translateY(-2px) scaleX(-1)'},
+  {pose:'base',     face:'excited', t:'translateY(0px) rotate(0deg)'}
+];
+const SPIN_STARS = [
+  {x:-60,y:-50,dx:-12,dy:-10,color:'#FF2D78',s:10},
+  {x: 65,y:-40,dx: 14,dy: -8,color:'#A855F7',s: 8},
+  {x:-55,y: 40,dx:-10,dy: 12,color:'#FDE047',s:10},
+  {x: 58,y: 48,dx: 12,dy: 10,color:'#FF2D78',s: 8},
+  {x:-70,y:  5,dx:-14,dy:  0,color:'#A855F7',s:12},
+  {x: 72,y: -8,dx: 14,dy: -4,color:'#FDE047',s:10},
+  {x:  6,y:-58,dx:  0,dy:-14,color:'#FF2D78',s: 8},
+  {x:-10,y: 55,dx: -4,dy: 14,color:'#A855F7',s:12}
+];
+const STAR_PIXELS = [
+  [0,0,1,0,0],
+  [0,1,1,1,0],
+  [1,1,1,1,1],
+  [0,1,1,1,0],
+  [0,0,1,0,0]
+];
+function pixelStar(size,color){
+  let p='';
+  STAR_PIXELS.forEach((r,y)=>r.forEach((c,x)=>{
+    if(c) p += `<rect x="${x}" y="${y}" width="1" height="1" fill="${color}"/>`;
+  }));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 5 5" style="display:block">${p}</svg>`;
+}
+function burstStars(id){
+  const root = document.getElementById(id || 'starBurst');
+  if(!root) return;
+  root.innerHTML = '';
+  SPIN_STARS.forEach((star,i)=>{
+    const d = document.createElement('div');
+    d.className = 's';
+    d.style.marginLeft = star.x + 'px';
+    d.style.marginTop  = star.y + 'px';
+    d.style.setProperty('--sx', star.dx + 'px');
+    d.style.setProperty('--sy', star.dy + 'px');
+    d.style.animation = `star-pop2 .7s ease-out ${i*0.04}s both`;
+    d.innerHTML = pixelStar(star.s, star.color);
+    root.appendChild(d);
+  });
+  setTimeout(()=>{ root.innerHTML=''; }, 900);
+}
+
+/* ---- Run dancing rabbits ---- */
+function runDance(svgId, burstId, offset){
+  const svg = document.getElementById(svgId);
+  if(!svg) return;
+  let i = offset || 0;
+  function tick(){
+    const frame = DANCE_SEQUENCE[i];
+    const s = RABBIT_BASE.map(r=>[...r]);
+    applyFace(s, frame.face);
+    applyPose(s, frame.pose);
+    spriteToSVG(svg, s);
+    svg.style.transform = frame.t;
+    svg.style.transition = 'transform .15s ease-out';
+    if(frame.pose === 'spin') burstStars(burstId);
+    i = (i + 1) % DANCE_SEQUENCE.length;
+  }
+  tick();
+  setInterval(tick, 250);
+}
+runDance('rabbit-hero',  'starBurst',  0);
+runDance('rabbit-top10', 'starBurst2', 5);
+
+/* =====================================================================
+   ROULETTE NUMBER ANIMATION
+   ===================================================================== */
+function startRoulette(el){
+  const target = parseInt(el.dataset.target, 10);
+  const duration = parseInt(el.dataset.duration || '1800', 10);
+  const pad = parseInt(el.dataset.pad || String(String(target).length), 10);
+  const start = performance.now();
+  el.classList.add('spinning');
+
+  function fmt(n){
+    return String(Math.max(0, Math.floor(n))).padStart(pad, '0');
+  }
+  function frame(now){
+    const t = Math.min(1, (now - start) / duration);
+    // ease-out cubic
+    const eased = 1 - Math.pow(1 - t, 3);
+    if(t < 0.65){
+      // rapid random spin in early phase
+      const range = target * 3 + 30;
+      el.textContent = fmt(Math.random() * range);
+    } else {
+      // ease toward target
+      const v = target * eased + (1-eased) * (target*1.4);
+      el.textContent = fmt(v);
+    }
+    if(t < 1){
+      requestAnimationFrame(frame);
+    } else {
+      el.textContent = fmt(target);
+      el.classList.remove('spinning');
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+(function(){
+  const targets = document.querySelectorAll('.roul');
+  // start when in view
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting && !e.target.dataset.spun){
+          e.target.dataset.spun = '1';
+          startRoulette(e.target);
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.4});
+    targets.forEach(t=>io.observe(t));
+  } else {
+    targets.forEach(t=>startRoulette(t));
+  }
+})();
+
+/* ---- Static rabbits ---- */
+staticRabbit('rabbit-closing','wink');
+staticRabbit('float-rabbit-template','happy');
+staticRabbit('float-rabbit-template2','cheer');
+
+/* =====================================================================
+   BGM
+   ===================================================================== */
+(function(){
+  const audio = document.getElementById('bgmAudio');
+  const btn   = document.getElementById('bgmBtn');
+  const hint  = document.getElementById('bgmHint');
+  const noteG = document.getElementById('bgmNote');
+  audio.volume = 0.3;
+
+  // 8-bit music note (7x8)
+  const NOTE_ON = [
+    [0,0,0,0,1,1,0],
+    [0,0,0,1,1,1,0],
+    [0,0,0,1,0,0,0],
+    [0,0,0,1,0,0,0],
+    [0,0,0,1,0,0,0],
+    [0,0,0,1,0,0,0],
+    [0,1,1,1,0,0,0],
+    [0,1,1,0,0,0,0]
+  ];
+  const NOTE_OFF_EXTRA = [
+    [1,0,0,0,0,0,0],
+    [0,1,0,0,0,0,0],
+    [0,0,1,0,0,0,0],
+    [0,0,0,0,0,0,0],
+    [0,0,1,0,0,0,0],
+    [0,1,0,0,0,0,0],
+    [1,0,0,0,0,0,0],
+    [0,0,0,0,0,0,1]
+  ];
+  function drawNote(on){
+    let p = '';
+    NOTE_ON.forEach((r,y)=>r.forEach((c,x)=>{
+      if(c) p += `<rect x="${x}" y="${y}" width="1" height="1" fill="${on?'#FF2D78':'#6b7280'}"/>`;
+    }));
+    if(!on){
+      NOTE_OFF_EXTRA.forEach((r,y)=>r.forEach((c,x)=>{
+        if(c) p += `<rect x="${x}" y="${y}" width="1" height="1" fill="#EF4444"/>`;
+      }));
+    }
+    noteG.innerHTML = p;
+  }
+
+  const STORAGE = 'sara_bgm_on';
+  let on = localStorage.getItem(STORAGE) === '1';
+  function apply(){
+    drawNote(on);
+    btn.classList.toggle('on', on);
+    if(on){
+      audio.play().then(()=>{ hint.style.display='none'; }).catch(()=>{});
+    } else {
+      audio.pause();
+    }
+  }
+  // initial: try autoplay if user opted in previously
+  apply();
+  // hide hint after first interaction
+  function hideHint(){ hint.style.display='none'; }
+
+  btn.addEventListener('click', ()=>{
+    on = !on;
+    localStorage.setItem(STORAGE, on?'1':'0');
+    apply();
+    hideHint();
+  });
+
+  // first tap anywhere starts BGM if not yet
+  document.addEventListener('pointerdown', function once(){
+    if(!on){
+      on = true;
+      localStorage.setItem(STORAGE,'1');
+      apply();
+    }
+    hideHint();
+    document.removeEventListener('pointerdown', once);
+  }, { once:true });
+})();
+
+/* =====================================================================
+   DATA（2学期 期末）
+   ===================================================================== */
+const subjects = [
+  {name:"国語",   score:84, mid:82, avg:57.1, totals:[5,11,18,16,25,20,25,20,4],  me:7, avgBand:4, rank:"上位約10%", srank:"約15位", cls:""},
+  {name:"数学",   score:64, mid:67, avg:61.5, totals:[12,11,10,11,16,22,22,22,20], me:5, avgBand:5, rank:"上位約52%", srank:"約76位", cls:"soft"},
+  {name:"外国語", score:66, mid:72, avg:42.7, totals:[14,31,30,22,19,12,8,6,4],   me:5, avgBand:3, rank:"上位約16%", srank:"約23位", cls:""},
+  {name:"社会",   score:54, mid:58, avg:47.2, totals:[16,24,18,22,20,17,18,10,2], me:4, avgBand:3, rank:"上位約39%", srank:"約58位", cls:"mid"},
+  {name:"理科",   score:80, mid:76, avg:62.6, totals:[5,8,14,13,20,20,26,22,18],  me:7, avgBand:5, rank:"上位約27%", srank:"約39位", cls:"mid"},
+  {name:"音楽",   score:93, mid:null, avg:47.8, totals:[9,22,29,22,17,16,16,10,3], me:8, avgBand:3, rank:"学年TOP3", srank:"約3位",  cls:""},
+  {name:"美術",   score:80, mid:null, avg:56.3, totals:[1,9,14,27,33,28,19,12,3],  me:7, avgBand:4, rank:"上位約10%", srank:"約15位", cls:""},
+  {name:"保健体育",score:63, mid:null, avg:54.9, totals:[4,7,16,23,38,31,24,3,2],  me:5, avgBand:4, rank:"上位約33%", srank:"約49位", cls:"mid"},
+  {name:"技術・家庭",score:72,mid:null,avg:54.1, totals:[3,9,13,38,25,26,19,11,2], me:6, avgBand:4, rank:"上位約18%", srank:"約27位", cls:""},
+];
+
+/* ---- hero total strip（9教科 合計の分布） ---- */
+const totalDist = [3,17,24,33,29,21,13,2];
+const totalMe = 5;
+(function(){
+  const max = Math.max(...totalDist);
+  const t = document.getElementById('totalTrack');
+  totalDist.forEach((v,i)=>{
+    const s = document.createElement('div');
+    s.className = 'seg' + (i===totalMe?' me':'');
+    s.style.height = (12 + v/max*46) + 'px';
+    if(i===totalMe){ s.innerHTML = '<span class="flag">さら 656</span>'; }
+    t.appendChild(s);
+  });
+})();
+
+/* ---- trend table ---- */
+const trend = [
+  {n:"国語",     s:[86,82,84], d:[27.5,21.9,26.9], r:[11,23,15]},
+  {n:"数学",     s:[77,67,64], d:[13.6,9.2,2.5],   r:[45,58,76]},
+  {n:"外国語",   s:[91,72,66], d:[25.4,20.0,23.3], r:[19,31,23]},
+  {n:"社会",     s:[72,58,54], d:[28.3,16.7,6.8],  r:[26,41,58]},
+  {n:"理科",     s:[87,76,80], d:[14.8,11.8,17.4], r:[43,43,39]},
+  {n:"音楽",     s:[79,null,93], d:[28.6,null,45.2], r:[26,null,3]},
+  {n:"美術",     s:[83,null,80], d:[29.3,null,23.7], r:[11,null,15]},
+  {n:"保健体育", s:[87,null,63], d:[21.0,null,8.1],  r:[8,null,49]},
+  {n:"技術・家庭",s:[66,null,72], d:[17.2,null,17.9], r:[26,null,27]},
+  {n:"5教科 合計", s:[413,355,348], d:[109.6,77.9,76.0], r:[22,36,35], total:true},
+  {n:"9教科 合計", s:[728,null,656], d:[205.6,null,169.6], r:[18,null,25], total:true},
+];
+(function(){
+  const tb = document.getElementById('trendBody');
+  trend.forEach(t=>{
+    const cell = (i)=>{
+      if(t.s[i]===null) return '<td class="fl">—</td>';
+      return `<td${i===2?' class="now"':''}>${t.s[i]}<span class="d">＋${t.d[i]}<br>約${t.r[i]}位</span></td>`;
+    };
+    const diff = t.d[2] - t.d[0];
+    let ev;
+    if(diff >= 3) ev = '<td class="ev up">↗上昇</td>';
+    else if(diff <= -8) ev = '<td class="ev dn">↘縮小</td>';
+    else ev = '<td class="ev fl">→キープ</td>';
+    const tr = document.createElement('tr');
+    if(t.total) tr.className='total';
+    tr.innerHTML = `<td>${t.n}</td>${cell(0)}${cell(1)}${cell(2)}${ev}`;
+    tb.appendChild(tr);
+  });
+})();
+
+/* ---- subject cards ---- */
+(function(){
+  const root = document.getElementById('subjects');
+  subjects.forEach(s=>{
+    const max = Math.max(...s.totals);
+    const gap = (s.score - s.avg).toFixed(1);
+    let bars = '';
+    s.totals.forEach((v,i)=>{
+      const h = (v/max*100);
+      bars += `<div class="b${i===s.me?' me':''}" style="height:${Math.max(h,4)}%"></div>`;
+    });
+    const leftPct = ((s.avgBand + 0.5) / 9) * 100;
+    const midHtml = s.mid!==null ? `<span class="mid">中間 <b>${s.mid}</b></span>` : '';
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="c-top">
+        <span class="c-name">${s.name}</span>
+        <span class="c-rank ${s.cls}">${s.rank}</span>
+      </div>
+      <div class="c-score">
+        <span class="pt">${s.score}<small>点</small></span>
+        <span class="avg">平均 ${s.avg}</span>
+        <span class="gap">＋${gap}</span>
+        ${midHtml}
+        <span class="srank">想定 ${s.srank}</span>
+      </div>
+      <div class="mini">
+        <div class="mbars">${bars}
+          <div class="avgline" style="left:${leftPct}%"><span>平均</span></div>
+        </div>
+        <div class="mfoot"><span>0点</span><span>100点</span></div>
+      </div>`;
+    root.appendChild(card);
+  });
+})();
+
+/* ---- totals ---- */
+const totalsData = [
+  {name:"3教科 合計", note:"国語・数学・外国語", score:214, avg:161.5, rank:"想定 約29位", grank:"約9位",  dist:[11,13,17,15,26,24,14,10,10,2], me:6},
+  {name:"5教科 合計", note:"＋社会・理科",       score:348, avg:272.0, rank:"想定 約35位", grank:"約12位", dist:[3,17,17,20,24,28,15,16,2],     me:5},
+  {name:"9教科 合計", note:"すべての教科",       score:656, avg:486.4, rank:"想定 約25位", grank:"約10位", dist:[3,17,24,33,29,21,13,2],        me:5},
+];
+(function(){
+  const root = document.getElementById('totals');
+  totalsData.forEach(s=>{
+    const max = Math.max(...s.dist);
+    const gap = (s.score - s.avg).toFixed(1);
+    let bars='';
+    s.dist.forEach((v,i)=>{
+      const h=(v/max*100);
+      bars += `<div class="b${i===s.me?' me':''}" style="height:${Math.max(h,4)}%"></div>`;
+    });
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML=`
+      <div class="c-top">
+        <span class="c-name">${s.name}<span style="font-size:10.5px;color:var(--kink-soft);margin-left:6px">${s.note}</span></span>
+        <span class="c-rank">${s.rank}</span>
+      </div>
+      <div class="c-score">
+        <span class="pt">${s.score}<small>点</small></span>
+        <span class="avg">平均 ${s.avg}</span>
+        <span class="gap">＋${gap}</span>
+        <span class="srank">女子内 ${s.grank}</span>
+      </div>
+      <div class="mini"><div class="mbars">${bars}</div></div>`;
+    root.appendChild(card);
+  });
+})();
+
+/* ---- gender（分布からの推定平均） ---- */
+const gender = [
+  {n:"国語",   m:56, f:59, gap:3, lead:"f", s:84, gr:"約7位"},
+  {n:"数学",   m:63, f:57, gap:6, lead:"m", s:64, gr:"約27位"},
+  {n:"外国語", m:41, f:45, gap:4, lead:"f", s:66, gr:"約10位"},
+  {n:"社会",   m:49, f:44, gap:5, lead:"m", s:54, gr:"約21位"},
+  {n:"理科",   m:64, f:62, gap:2, lead:"m", s:80, gr:"約14位"},
+  {n:"音楽",   m:46, f:51, gap:5, lead:"f", s:93, gr:"約2位"},
+  {n:"美術",   m:55, f:59, gap:4, lead:"f", s:80, gr:"約6位"},
+  {n:"保健体育",m:55, f:54, gap:1, lead:"m", s:63, gr:"約16位"},
+  {n:"技術・家庭",m:54,f:56, gap:2, lead:"f", s:72, gr:"約13位"},
+];
+(function(){
+  const maxGap = 6;
+  const root = document.getElementById('gender');
+  gender.forEach(g=>{
+    const w = Math.max(Math.abs(g.gap)/maxGap*50, 4);
+    const fill = g.lead==='f'
+      ? `<div class="dfill f" style="left:50%;width:${w}%"></div>`
+      : `<div class="dfill m" style="right:50%;width:${w}%"></div>`;
+    const lead = g.lead==='f'
+      ? `<span class="g-lead f">女子が +${g.gap}</span>`
+      : `<span class="g-lead m">男子が +${g.gap}</span>`;
+    const card = document.createElement('div');
+    card.className = 'gcard';
+    card.innerHTML = `
+      <div class="g-top"><span class="g-name">${g.n}</span>${lead}</div>
+      <div class="dbar"><div class="dcenter"></div>${fill}</div>
+      <div class="g-stats">
+        <span class="chip m">男子 ${g.m}</span>
+        <span class="chip f">女子 ${g.f}</span>
+        <span class="chip s">さら ${g.s}点・女子内 ${g.gr}</span>
+      </div>`;
+    root.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
