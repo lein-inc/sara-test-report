@@ -292,6 +292,13 @@
     .subj-tbl{font-size:10.5px}
     .subj-tbl th,.subj-tbl td{padding:5px 3px}
   }
+
+  /* ===== 解説動画 ===== */
+  .vid{margin:18px 0 6px;padding:14px 14px 12px;background:var(--kcard);border:3px solid var(--kyellow);box-shadow:var(--shadow-pixel)}
+  .vid-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .vid-tag{font-family:"DotGothic16",monospace;font-size:11px;color:var(--kdark);background:var(--kyellow);padding:3px 10px;border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);letter-spacing:.12em}
+  .vid-note{font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft)}
+  .vid video{display:block;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;background:#000;border:2px solid #fff}
 </style>
 </head>
 <body>
@@ -321,6 +328,15 @@
     <p class="who">三宿中学校　1年E組 12番　木村さら　／　令和8年 1学期</p>
     <a class="back-link" href="../index.html">← 目次にもどる</a>
   </header>
+
+  <!-- 解説動画 -->
+  <div class="vid rise">
+    <div class="vid-head"><span class="vid-tag">▶ 動画でざっくり 1分48秒</span><span class="vid-note">音が出るよ🔊</span></div>
+    <video controls playsinline preload="metadata" poster="../video/y1-t1-tsuchihyo_poster.jpg">
+      <source src="../video/y1-t1-tsuchihyo.mp4" type="video/mp4">
+    </video>
+  </div>
+
 
   <!-- ============ HERO SUMMARY ============ -->
   <div class="hero">
@@ -656,5 +672,19 @@
   staticRabbit('float-rabbit-template2', 'happy');
 </script>
 
+
+<script>
+/* ---- 解説動画とサイトBGMの衝突回避 ---- */
+(function(){
+  const v=document.querySelector('.vid video'), a=document.getElementById('bgmAudio'), btn=document.getElementById('bgmBtn');
+  if(!v) return;
+  document.querySelector('.vid').addEventListener('pointerdown', e=>e.stopPropagation());
+  if(!a||!btn) return;
+  let pausedByVideo=false;
+  v.addEventListener('play', ()=>{ if(!a.paused){ btn.click(); pausedByVideo=true; } });
+  const resume=()=>{ if(pausedByVideo){ pausedByVideo=false; btn.click(); } };
+  v.addEventListener('pause', resume); v.addEventListener('ended', resume);
+})();
+</script>
 </body>
 </html>
