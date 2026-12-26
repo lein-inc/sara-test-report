@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>さらちゃんの通知表分析 ｜ 1年 2学期（国際高校版）</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/rabbit.css">
+<style>
+  :root{
+    --kpink:#FF2D78;
+    --kpink-deep:#C8195A;
+    --kpurple:#A855F7;
+    --kyellow:#FDE047;
+    --kgreen:#10B981;
+    --kblue:#60A5FA;
+    --kdark:#0f0f23;
+    --kdark2:#15153a;
+    --kcard:#1a1a3e;
+    --kcard2:#222252;
+    --kborder:#4a4a6a;
+    --kink:#f0e9ff;
+    --kink-soft:#a5a0c8;
+    --shadow-pixel:4px 4px 0 #000;
+    --shadow-pixel-lg:6px 6px 0 #000;
+    --shadow-pixel-sm:2px 2px 0 #000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+    background:var(--kdark);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(255,45,120,.12) 0, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(168,85,247,.12) 0, transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(253,224,71,.08) 0, transparent 40%);
+    background-attachment:fixed;
+    color:var(--kink);
+    line-height:1.85;
+    letter-spacing:.02em;
+    padding-bottom:48px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  .pixel{font-family:"DotGothic16",monospace;letter-spacing:.04em;text-shadow:2px 2px 0 rgba(0,0,0,.7)}
+
+  /* Header */
+  header{padding:36px 0 20px;text-align:center;position:relative}
+  .eyebrow{
+    display:inline-block;font-family:"DotGothic16",monospace;font-size:11px;
+    color:var(--kyellow);letter-spacing:.16em;margin-bottom:14px;
+    padding:4px 12px;border:2px solid var(--kyellow);box-shadow:var(--shadow-pixel-sm);
+    background:rgba(253,224,71,.08);
+  }
+  h1{
+    font-family:"DotGothic16",monospace;font-size:30px;line-height:1.3;
+    color:#fff;text-shadow:3px 3px 0 var(--kpink),6px 6px 0 #000;
+    letter-spacing:.04em;
+  }
+  h1 .pink{color:var(--kpink);text-shadow:3px 3px 0 #fff,6px 6px 0 #000}
+  .who{font-family:"DotGothic16",monospace;font-size:11.5px;color:var(--kink-soft);margin-top:16px}
+  .back-link{
+    display:inline-block;margin-top:14px;
+    font-family:"DotGothic16",monospace;font-size:11px;
+    color:var(--kpurple);text-decoration:none;
+    padding:4px 12px;border:2px solid var(--kpurple);box-shadow:var(--shadow-pixel-sm);
+    background:rgba(168,85,247,.08);
+  }
+  .back-link:active{transform:translate(2px,2px);box-shadow:none}
+
+  /* Card base */
+  .pixel-card{
+    background:var(--kcard);border:3px solid #fff;box-shadow:var(--shadow-pixel);
+    padding:18px 16px;margin:14px 0;
+  }
+  .pixel-card.pink{border-color:var(--kpink)}
+  .pixel-card.yellow{border-color:var(--kyellow)}
+  .pixel-card.purple{border-color:var(--kpurple)}
+  .pixel-card.green{border-color:var(--kgreen)}
+
+  /* Section head */
+  .sec-head{
+    display:flex;align-items:baseline;gap:10px;justify-content:space-between;
+    margin:32px 0 12px;padding-bottom:6px;border-bottom:2px dashed var(--kborder);
+  }
+  .sec-head h2{
+    font-family:"DotGothic16",monospace;font-size:18px;color:var(--kyellow);
+    text-shadow:2px 2px 0 var(--kpink);letter-spacing:.04em;
+  }
+  .sec-head .en{
+    font-family:"DotGothic16",monospace;font-size:11px;color:var(--kink-soft);
+    letter-spacing:.16em;
+  }
+  .sec-note{
+    font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink-soft);
+    line-height:1.7;margin-bottom:12px;
+  }
+
+  /* Hero summary */
+  .hero{
+    background:linear-gradient(160deg,var(--kcard),var(--kcard2));
+    border:3px solid var(--kpink);box-shadow:var(--shadow-pixel-lg);
+    padding:22px 20px;text-align:center;position:relative;
+  }
+  .hero .tag{
+    font-family:"DotGothic16",monospace;font-size:11px;color:var(--kpink);
+    letter-spacing:.16em;
+  }
+  .hero .bignum{
+    font-family:"DotGothic16",monospace;font-size:56px;color:var(--kyellow);
+    text-shadow:3px 3px 0 var(--kpink),6px 6px 0 #000;
+    margin:8px 0 4px;letter-spacing:.02em;
+  }
+  .hero .bignum small{font-size:22px;color:#fff;margin-left:6px}
+  .hero .sub{
+    font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink);
+    line-height:1.7;
+  }
+  .hero .sub b{color:var(--kpink);font-weight:400}
+  .chips{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .chip{
+    font-family:"DotGothic16",monospace;font-size:11px;padding:4px 10px;
+    border:2px solid;box-shadow:var(--shadow-pixel-sm);background:var(--kdark2);
+    letter-spacing:.04em;
+  }
+  .chip.pink{color:var(--kpink);border-color:var(--kpink)}
+  .chip.yellow{color:var(--kyellow);border-color:var(--kyellow)}
+  .chip.purple{color:var(--kpurple);border-color:var(--kpurple)}
+  .chip.green{color:var(--kgreen);border-color:var(--kgreen)}
+  .chip.blue{color:var(--kblue);border-color:var(--kblue)}
+
+  /* 内申バー */
+  .naishin-bar{
+    margin-top:18px;padding:14px 12px;background:var(--kdark2);
+    border:2px solid var(--kborder);
+  }
+  .nb-title{font-family:"DotGothic16",monospace;font-size:12px;color:var(--kyellow);margin-bottom:8px;text-align:left}
+  .nb-track{position:relative;height:22px;background:var(--kdark);border:2px solid var(--kborder)}
+  .nb-fill{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,var(--kpurple),var(--kpink),var(--kyellow));border-right:2px solid #fff}
+  .nb-mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--kyellow)}
+  .nb-axis{display:flex;justify-content:space-between;margin-top:4px;font-family:"DotGothic16",monospace;font-size:9.5px;color:var(--kink-soft)}
+  .nb-note{margin-top:8px;font-family:"DotGothic16",monospace;font-size:11px;color:var(--kink);line-height:1.7;text-align:left}
+  .nb-note b{color:var(--kpink);font-weight:400}
+
+  /* Q&A block */
+  .qa{padding:16px 14px}
+  .qa .qmark{
+    display:inline-block;font-family:"DotGothic16",monospace;font-size:14px;
+    color:var(--kdark);background:var(--kyellow);
+    padding:2px 8px;border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+    margin-bottom:8px;letter-spacing:.08em;
+  }
+  .qa h3{
+    font-family:"DotGothic16",monospace;font-size:15px;color:#fff;
+    text-shadow:2px 2px 0 var(--kpink);margin-bottom:10px;line-height:1.5;
+  }
+  .qa p{font-family:"DotGothic16",monospace;font-size:12.5px;line-height:1.9;color:var(--kink)}
+  .qa p b{color:var(--kyellow);font-weight:400}
+  .qa .em{color:var(--kpink)}
+
+  .tori{
+    margin-top:12px;padding:10px 12px;background:var(--kdark2);
+    border:2px dashed var(--kpink);
+    font-family:"DotGothic16",monospace;font-size:11.5px;color:var(--kink);line-height:1.8;
+  }
+  .tori b{color:var(--kyellow);font-weight:400}
+
+  /* 教科別テーブル */
+  .subj-tbl{
+    width:100%;border-collapse:separate;border-spacing:0;
+    font-family:"DotGothic16",monospace;font-size:11.5px;
+    background:var(--kdark2);border:2px solid var(--kborder);
+  }
+  .subj-tbl th,.subj-tbl td{
+    padding:6px 6px;text-align:center;border-bottom:1px solid var(--kborder);border-right:1px solid var(--kborder);
+    color:#fff;
+  }
+  .subj-tbl th{background:var(--kcard);color:var(--kyellow);letter-spacing:.04em}
+  .subj-tbl th:last-child,.subj-tbl td:last-child{border-right:none}
+  .subj-tbl tr:last-child td{border-bottom:none}
+  .subj-tbl td.subj{text-align:left;padding-left:9px;color:var(--kink);font-size:12px}
+  .subj-tbl .cell-A{background:rgba(16,185,129,.18);color:var(--kgreen);font-weight:700}
+  .subj-tbl .cell-B{background:rgba(96,165,250,.14);color:var(--kblue);font-weight:700}
+  .subj-tbl .cell-C{background:rgba(255,45,120,.18);color:var(--kpink);font-weight:700}
+  .subj-tbl .hyoutei{background:var(--kdark);font-size:14px;color:var(--kyellow);text-shadow:1.5px 1.5px 0 var(--kpink);font-weight:700;padding:4px 4px}
+  .subj-tbl .hyoutei.up{color:var(--kpink)}
+
+  /* 教科別作戦 */
+  .plan-item{
+    margin:10px 0;padding:12px 14px;background:var(--kdark2);
+    border:2px solid var(--kborder);
+  }
+  .plan-item.up1{border-color:var(--kpink)}
+  .plan-item.up2{border-color:var(--kyellow)}
+  .plan-item.top{border-color:var(--kpurple)}
+  .plan-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:8px}
+  .plan-name{font-family:"DotGothic16",monospace;font-size:14px;color:#fff;text-shadow:1.5px 1.5px 0 var(--kpink);letter-spacing:.04em}
+  .plan-goal{
+    font-family:"DotGothic16",monospace;font-size:10.5px;
+    padding:2px 8px;border:2px solid var(--kyellow);color:var(--kyellow);
+    background:rgba(253,224,71,.1);letter-spacing:.06em;
+  }
+  .plan-obs{font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft);margin-bottom:6px;letter-spacing:.04em}
+  .plan-obs b{color:var(--kink);font-weight:400}
+  .plan-do{font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink);line-height:1.85}
+  .plan-do b{color:var(--kpink);font-weight:400}
+
+  /* 態度A戦略リスト（恥ずかしがり屋向け） */
+  .shy-list{list-style:none;padding:0;margin:12px 0}
+  .shy-list li{
+    padding:12px 14px 12px 46px;margin-bottom:8px;
+    background:var(--kdark2);border:2px solid var(--kpurple);
+    font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink);line-height:1.75;
+    position:relative;
+  }
+  .shy-list li::before{
+    content:attr(data-n);position:absolute;left:10px;top:10px;
+    width:26px;height:26px;background:var(--kpurple);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"DotGothic16",monospace;font-size:14px;
+    border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+  }
+  .shy-list li b{color:var(--kyellow);font-weight:400}
+  .shy-list li em{font-style:normal;color:var(--kpink)}
+
+  /* 7つの習慣 */
+  .habits{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:1fr;gap:8px}
+  .habits li{
+    background:var(--kdark2);border:2px solid var(--kgreen);
+    padding:10px 12px 10px 42px;position:relative;
+    font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink);line-height:1.7;
+  }
+  .habits li::before{
+    content:attr(data-n);position:absolute;left:8px;top:8px;
+    width:24px;height:24px;background:var(--kgreen);color:#000;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"DotGothic16",monospace;font-size:13px;font-weight:700;
+    border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);
+  }
+  .habits li b{color:var(--kyellow);font-weight:400}
+
+  /* モチベーション */
+  .moti{
+    background:linear-gradient(160deg,var(--kcard),var(--kcard2));
+    border:3px solid var(--kyellow);box-shadow:var(--shadow-pixel-lg);
+    padding:22px 20px;margin:20px 0;position:relative;
+  }
+  .moti h2{
+    font-family:"DotGothic16",monospace;font-size:20px;color:var(--kyellow);
+    text-shadow:2px 2px 0 var(--kpink);margin-bottom:14px;letter-spacing:.04em;
+  }
+  .moti p{font-family:"DotGothic16",monospace;font-size:13px;color:var(--kink);line-height:2;margin-bottom:10px}
+  .moti p b{color:var(--kpink);font-weight:400}
+  .moti p em{font-style:normal;color:var(--kyellow)}
+  .moti .sig{
+    margin-top:12px;font-family:"DotGothic16",monospace;font-size:11px;
+    color:var(--kink-soft);text-align:right;
+  }
+
+  /* ロードマップ */
+  .roadmap{margin:14px 0}
+  .rm-row{
+    display:grid;grid-template-columns:100px 1fr;gap:10px;
+    padding:12px 12px;background:var(--kdark2);border:2px solid var(--kborder);
+    margin-bottom:8px;align-items:center;
+  }
+  .rm-row.now{border-color:var(--kpink)}
+  .rm-row.mid{border-color:var(--kyellow)}
+  .rm-row.goal{border-color:var(--kgreen)}
+  .rm-when{font-family:"DotGothic16",monospace;font-size:11.5px;color:var(--kyellow);letter-spacing:.04em;line-height:1.5}
+  .rm-what{font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink);line-height:1.75}
+  .rm-what b{color:var(--kpink);font-weight:400}
+  .rm-what .num{color:var(--kyellow)}
+
+  /* Foot */
+  .foot{
+    font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft);
+    line-height:1.8;margin-top:28px;text-align:center;
+  }
+  .foot b{color:var(--kink)}
+  .back-bottom{text-align:center;margin-top:24px}
+
+  /* small tweaks */
+  @media (max-width:420px){
+    h1{font-size:24px}
+    .hero .bignum{font-size:44px}
+    .rm-row{grid-template-columns:80px 1fr}
+    .subj-tbl{font-size:10.5px}
+    .subj-tbl th,.subj-tbl td{padding:5px 3px}
+  }
+
+  /* ===== 解説動画 ===== */
+  .vid{margin:18px 0 6px;padding:14px 14px 12px;background:var(--kcard);border:3px solid var(--kyellow);box-shadow:var(--shadow-pixel)}
+  .vid-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .vid-tag{font-family:"DotGothic16",monospace;font-size:11px;color:var(--kdark);background:var(--kyellow);padding:3px 10px;border:2px solid #fff;box-shadow:var(--shadow-pixel-sm);letter-spacing:.12em}
+  .vid-note{font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft)}
+  .vid video{display:block;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;background:#000;border:2px solid #fff}
+
+  /* ===== 2学期版 追加 ===== */
+  .diff{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .diff .d{background:var(--kdark2);border:2px solid var(--kborder);padding:10px 6px;text-align:center}
+  .diff .d.up{border-color:var(--kgreen)} .diff .d.dn{border-color:var(--kpink)} .diff .d.fl{border-color:var(--kyellow)}
+  .diff .lab{font-family:"DotGothic16",monospace;font-size:10px;color:var(--kink-soft);letter-spacing:.06em;line-height:1.4}
+  .diff .val{font-family:"DotGothic16",monospace;font-size:22px;color:#fff;line-height:1.3;margin-top:4px;text-shadow:2px 2px 0 var(--kpurple)}
+  .diff .val small{font-size:11px;color:var(--kink-soft);margin:0 3px}
+  .diff .val b{font-weight:400;color:var(--kyellow)}
+  .diff .ar{font-family:"DotGothic16",monospace;font-size:11px;margin-top:2px}
+  .diff .up .ar{color:var(--kgreen)} .diff .dn .ar{color:var(--kpink)} .diff .fl .ar{color:var(--kyellow)}
+  @media (max-width:420px){.diff{grid-template-columns:repeat(2,1fr)} .diff .val{font-size:19px}}
+
+  .subj-tbl td.prev{color:var(--kink-soft);font-size:11px;background:var(--kdark)}
+  .subj-tbl td.dlt{font-size:13px;font-weight:700;background:var(--kdark)}
+  .subj-tbl td.dlt.up{color:var(--kgreen)} .subj-tbl td.dlt.dn{color:var(--kpink)} .subj-tbl td.dlt.fl{color:var(--kink-soft);font-weight:400}
+  .subj-tbl td.obs{font-size:10px;color:var(--kink-soft);text-align:left;padding-left:6px;line-height:1.4;letter-spacing:0}
+  .subj-tbl td.obs .u{color:var(--kgreen)} .subj-tbl td.obs .w{color:var(--kpink)}
+
+  /* 答え合わせ */
+  .check{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+  .check li{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;background:var(--kdark2);border:2px solid var(--kborder);padding:10px 12px;font-family:"DotGothic16",monospace;font-size:12px;color:var(--kink);line-height:1.7}
+  .check li .mk{font-size:20px;text-align:center;font-weight:700}
+  .check li.ok{border-color:var(--kgreen)} .check li.ok .mk{color:var(--kgreen)}
+  .check li.ng{border-color:var(--kpink)} .check li.ng .mk{color:var(--kpink)}
+  .check li.so{border-color:var(--kyellow)} .check li.so .mk{color:var(--kyellow)}
+  .check li b{color:var(--kyellow);font-weight:400}
+  .check li em{font-style:normal;color:var(--kpink)}
+
+  /* 3グループ見出し */
+  .grp{display:inline-block;font-family:"DotGothic16",monospace;font-size:11px;letter-spacing:.1em;padding:3px 10px;border:2px solid;box-shadow:var(--shadow-pixel-sm);margin:16px 0 4px}
+  .grp.back{color:var(--kpink);border-color:var(--kpink);background:rgba(255,45,120,.1)}
+  .grp.keep{color:var(--kgreen);border-color:var(--kgreen);background:rgba(16,185,129,.1)}
+  .grp.grow{color:var(--kyellow);border-color:var(--kyellow);background:rgba(253,224,71,.1)}
+
+  /* 特別活動カード */
+  .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .act .a{background:var(--kdark2);border:2px solid var(--kpurple);padding:12px;text-align:center}
+  .act .a .ic{font-size:30px;line-height:1.2}
+  .act .a .t{font-family:"DotGothic16",monospace;font-size:13px;color:#fff;text-shadow:1.5px 1.5px 0 var(--kpurple);margin-top:4px}
+  .act .a .s{font-family:"DotGothic16",monospace;font-size:10.5px;color:var(--kink-soft);line-height:1.6;margin-top:4px}
+  .act .a.wide{grid-column:1/3;border-color:var(--kyellow)}
+  .rm-row.done{border-color:var(--kborder);opacity:.75}
+</style>
+</head>
+<body>
+
+<!-- floating rabbits (decorative) -->
+<div class="float-rabbit fr1" aria-hidden="true">
+  <svg width="56" height="84" viewBox="0 0 16 24" id="float-rabbit-template" class="spin2d"></svg>
+</div>
+<div class="float-rabbit fr2" aria-hidden="true">
+  <svg width="48" height="72" viewBox="0 0 16 24" id="float-rabbit-template2" class="spin3d"></svg>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">REPORT CARD - Y1 / TERM 2 ・ 国際高校版</span>
+    <h1>さらちゃんの<br><span class="pink">通知表</span>ぶんせき</h1>
+
+    <div class="rabbit-stage">
+      <div class="rabbit-wrap">
+        <div class="star-burst" id="starBurst"></div>
+        <svg width="80" height="120" viewBox="0 0 16 24" id="rabbit-hero"></svg>
+      </div>
+      <div class="rabbit-bubble big"><span class="pink">2学期おつかれ！</span><br>目指すは 国際高校</div>
+    </div>
+
+    <p class="who">三宿中学校　1年E組 12番　木村さら　／　令和8年 2学期　／　志望：都立国際高校</p>
+    <a class="back-link" href="../index.html">← 目次にもどる</a>
+    <a class="back-link" href="y1-t2-tsuchihyo.html" style="margin-left:8px">通常版を見る →</a>
+  </header>
+
+  <!-- 解説動画 -->
+  <div class="vid rise">
+    <div class="vid-head"><span class="vid-tag">▶ 動画でざっくり 2分18秒</span><span class="vid-note">音が出るよ🔊</span></div>
+    <video controls playsinline preload="metadata" poster="../video/y1-t2-tsuchihyo-kokusai_poster.jpg">
+      <source src="../video/y1-t2-tsuchihyo-kokusai.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- ============ HERO SUMMARY ============ -->
+  <div class="hero">
+    <span class="tag">▶ 9教科 評定合計</span>
+    <div class="bignum">32<small>/45</small></div>
+    <p class="sub">
+      平均 <b>3.6</b>　／　4以上の教科 <b>4つ</b>　／　はじめての <b>「5」</b>（音楽）<br>
+      出席 <b>75/77日</b>（欠席2・遅刻0・早退0）
+    </p>
+
+    <div class="chips">
+      <span class="chip pink">★ 音楽 5（BBB→AAA）</span>
+      <span class="chip green">★ 態度A 5→8教科</span>
+      <span class="chip yellow">★ 合唱コン 伴奏者</span>
+      <span class="chip purple">★ 体育委員</span>
+      <span class="chip blue">★ 部活動：ダンス</span>
+    </div>
+
+    <!-- 換算内申バー -->
+    <div class="naishin-bar">
+      <div class="nb-title">▶ 都立高校 換算内申（2学期時点の目安）</div>
+      <div class="nb-track">
+        <div class="nb-fill" style="width:72.3%"></div>
+        <div class="nb-mark" style="left:70.8%;opacity:.45"></div>
+        <div class="nb-mark" style="left:72.3%"></div>
+        <div class="nb-mark" style="left:90.8%;background:var(--kpink)"></div>
+      </div>
+      <div class="nb-axis"><span>0</span><span>30</span><span>47</span><span style="color:var(--kpink)">59</span><span>65</span></div>
+      <p class="nb-note">
+        5教科(17) ＋ 実技4教科(15)×2 ＝ <b>47 / 65</b>（1学期 46 → <b>＋1</b>）<br>
+        音楽の「5」は実技なので <b>2倍の10点ぶん</b>。美術・保体の−1を背負っても、合計はプラスで着地。<br>
+        さらの志望 <b>都立国際高校</b> の目安は換算内申 <b>59</b>。いま 47 → <b>あと12</b>。
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ 1学期とくらべる ============ -->
+  <section>
+    <div class="sec-head"><h2>1学期とくらべる</h2><span class="en">COMPARE</span></div>
+    <p class="sec-note">▶ 合計は同じ <b>32</b>。でも中身は、こんなに動いた。</p>
+    <div class="diff">
+      <div class="d fl"><div class="lab">評定合計</div><div class="val">32<small>→</small><b>32</b></div><div class="ar">→ 横ばい</div></div>
+      <div class="d up"><div class="lab">換算内申</div><div class="val">46<small>→</small><b>47</b></div><div class="ar">↑ ＋1</div></div>
+      <div class="d up"><div class="lab">「5」の教科</div><div class="val">0<small>→</small><b>1</b></div><div class="ar">↑ 音楽</div></div>
+      <div class="d up"><div class="lab">態度 A の教科</div><div class="val">5<small>→</small><b>8</b></div><div class="ar">↑ ＋3</div></div>
+      <div class="d dn"><div class="lab">思考・判断 A</div><div class="val">7<small>→</small><b>4</b></div><div class="ar">↓ −3</div></div>
+      <div class="d dn"><div class="lab">知識・技能 A</div><div class="val">5<small>→</small><b>4</b></div><div class="ar">↓ −1</div></div>
+    </div>
+    <div class="tori">
+      ▶ ひとことで言うと：<b>「態度は大きく前進、テストで測る力が後退」</b>。<br>
+      　上がった分と下がった分がちょうど打ち消し合って、合計だけ見ると「変わらない」に見える。
+    </div>
+  </section>
+
+  <!-- ============ 答え合わせ ============ -->
+  <section>
+    <div class="sec-head"><h2>1学期に立てた目標の 答え合わせ</h2><span class="en">CHECK</span></div>
+    <p class="sec-note">▶ 1学期の通知表分析で決めた目標を、正直にふり返る。</p>
+    <ul class="check">
+      <li class="ok"><span class="mk">◎</span><span>音楽 <b>3 → 4</b> が目標 → <em>5まで一気に上がった</em>（目標こえ）</span></li>
+      <li class="ok"><span class="mk">◎</span><span>技術・家庭 <b>3 → 4</b> が目標 → <em>達成！</em></span></li>
+      <li class="ok"><span class="mk">◎</span><span>「静かな努力の見える化」で態度Aを増やす → <em>5教科 → 8教科</em>。国語・社会・理科・音楽で態度がAに</span></li>
+      <li class="so"><span class="mk">△</span><span>換算内申を上げる → <b>46 → 47</b>。小さいけど前進</span></li>
+      <li class="ng"><span class="mk">✕</span><span>評定 <b>35以上</b> → 32 のまま。美術・保体・英語が 4 → 3 に</span></li>
+      <li class="ng"><span class="mk">✕</span><span>Bの観点を <b>3つ減らす</b> → 10個 → 11個。減らすどころか1つ増えた（ぜんぶ「思考」か「知識」）</span></li>
+    </ul>
+    <p class="sec-note" style="margin-top:10px">▶ 「態度」の目標は <b>全部クリア</b>。「テストで測る力（知識・思考）」の目標が <b>未達</b>。<br>▶ つまり3学期にやることは、もうはっきりしている。</p>
+  </section>
+
+  <!-- ============ Q&A ============ -->
+  <section>
+    <div class="sec-head"><h2>ママの疑問にこたえる</h2><span class="en">FAQ</span></div>
+
+    <div class="pixel-card yellow qa">
+      <span class="qmark">？ Q1</span>
+      <h3>合計は1学期と同じ32なのに、<br>「良くなった」の？「下がった」の？</h3>
+      <p>
+        答えは <b>「両方ほんとう」</b> です。<br><br>
+        <em>良くなったところ</em>：「主体的に学習に取り組む態度」のAが <b>5教科 → 8教科</b>。1学期に立てた「手を挙げなくても、ノート・提出物・振り返りで態度Aを取る」作戦が、<b>国語・社会・理科・音楽</b> でそのまま結果に出ました。先生は、さらの静かな努力をちゃんと見ています。<br><br>
+        <em>下がったところ</em>：「思考・判断・表現」のAが <b>7教科 → 4教科</b>。社会・数学・理科・美術でAがBに。「思考・判断・表現」は、定期テストの <b>応用問題・記述問題</b> と、レポートや作品の <b>考察</b> で測られる観点です。2学期のテストで数学 77→64、社会 72→54 と落ちた分が、ここにそのまま出ました。
+      </p>
+      <div class="tori">
+        ▶ 合計32は「変わらなかった」のではなく、<br>
+        　<b>態度で＋3、思考で−3</b> した結果の32。中身はまったく別物。
+      </div>
+    </div>
+
+    <div class="pixel-card purple qa">
+      <span class="qmark">？ Q2</span>
+      <h3>技術・家庭は観点が「B・A・A」で1学期と同じなのに、<br>なんで評定が3から4に上がったの？</h3>
+      <p>
+        1学期の疑問「AAAなのに4」の、<b>ちょうど逆バージョン</b>です。<br><br>
+        観点のA/Bは <b>20〜30%幅のざっくりした帯</b>（B＝50〜79%）。いっぽう評定は <b>10%刻み</b>（4＝80〜89%）。だから「知識B」のまま達成度が <em>60% → 78%</em> のように上がれば、文字はBのままでも、3観点の合計が80%ラインをこえて <b>評定は4</b> になります。<br><br>
+        つまり技術・家庭は「同じ文字に見えて、<b>中身はしっかり上がった</b>」教科。1学期の分析で立てた「用語プリント対策・期限前提出」が効いています。
+      </p>
+      <div class="tori">
+        ▶ 音楽はさらにすごくて、<b>BBB → AAA</b>。3観点ぜんぶが30%以上ジャンプして、いきなり5。<br>
+        　93点（学年トップ3）＋合唱コンクール伴奏者。<em>得意×準備×役割</em> がそろうと、さらはここまで行ける。
+      </div>
+    </div>
+
+    <div class="pixel-card pink qa">
+      <span class="qmark">？ Q3</span>
+      <h3>美術・保健体育・英語は、<br>1学期の4から3に。何があったの？</h3>
+      <p>
+        3教科に共通しているのは、1学期はどれも <b>「4の帯のいちばん上」</b>（美術AAA・英語AAA・保体ABA）にいたこと。そこから1段落ちると、すぐ3になります。<br><br>
+        ・<em>英語</em>：知識 A→B。定期テストが <b>91 → 72 → 66点</b> と下がり続けた分がそのまま。思考・態度はAのまま。<br>
+        ・<em>保健体育</em>：知識 A→B。保健のペーパーテストが <b>87 → 63点</b>。実技ではなく「紙のテスト」が原因。<br>
+        ・<em>美術</em>：思考 A→B、態度 A→B。テストより <b>作品のねらい・工夫を言葉にする「作品カード」や、鑑賞の感想、提出のタイミング</b> が評価の中心。ここが2学期は少し薄かった可能性が高い。
+      </p>
+      <div class="tori">
+        ▶ 3教科とも <b>「落ちた原因が1つにしぼれる」</b> のが救い。<br>
+        　英語・保体は <em>テストの点</em>、美術は <em>作品カードと提出</em>。3学期で戻せる位置にいる。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 教科別 一覧テーブル ============ -->
+  <section>
+    <div class="sec-head"><h2>教科ごとに見てみる</h2><span class="en">SUBJECTS</span></div>
+    <p class="sec-note">▶ <b style="color:var(--kgreen)">A</b>＝80〜100% ／ <b style="color:var(--kblue)">B</b>＝50〜79% ／ 評定は <b style="color:var(--kyellow)">5</b>=90〜100% <b style="color:var(--kyellow)">4</b>=80〜89% <b style="color:var(--kyellow)">3</b>=50〜79%</p>
+
+    <table class="subj-tbl">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding-left:9px">教科</th>
+          <th>知識<br>技能</th>
+          <th>思考<br>判断</th>
+          <th>主体<br>態度</th>
+          <th>評定</th>
+          <th>1学期</th>
+          <th>変化</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="subj">国語</td><td class="cell-A">A</td><td class="cell-A">A</td><td class="cell-A">A</td><td class="hyoutei">4</td><td class="prev">4<br>AAB</td><td class="dlt fl">→</td></tr>
+        <tr><td class="subj">社会</td><td class="cell-B">B</td><td class="cell-B">B</td><td class="cell-A">A</td><td class="hyoutei">3</td><td class="prev">3<br>BAB</td><td class="dlt fl">→</td></tr>
+        <tr><td class="subj">数学</td><td class="cell-B">B</td><td class="cell-B">B</td><td class="cell-A">A</td><td class="hyoutei">3</td><td class="prev">3<br>BAA</td><td class="dlt fl">→</td></tr>
+        <tr><td class="subj">理科</td><td class="cell-A">A</td><td class="cell-B">B</td><td class="cell-A">A</td><td class="hyoutei">4</td><td class="prev">4<br>AAB</td><td class="dlt fl">→</td></tr>
+        <tr><td class="subj">音楽</td><td class="cell-A">A</td><td class="cell-A">A</td><td class="cell-A">A</td><td class="hyoutei">5</td><td class="prev">3<br>BBB</td><td class="dlt up">↑＋2</td></tr>
+        <tr><td class="subj">美術</td><td class="cell-A">A</td><td class="cell-B">B</td><td class="cell-B">B</td><td class="hyoutei">3</td><td class="prev">4<br>AAA</td><td class="dlt dn">↓−1</td></tr>
+        <tr><td class="subj">保健体育</td><td class="cell-B">B</td><td class="cell-B">B</td><td class="cell-A">A</td><td class="hyoutei">3</td><td class="prev">4<br>ABA</td><td class="dlt dn">↓−1</td></tr>
+        <tr><td class="subj">技術・家庭</td><td class="cell-B">B</td><td class="cell-A">A</td><td class="cell-A">A</td><td class="hyoutei">4</td><td class="prev">3<br>BAA</td><td class="dlt up">↑＋1</td></tr>
+        <tr><td class="subj">英語（外国語）</td><td class="cell-B">B</td><td class="cell-A">A</td><td class="cell-A">A</td><td class="hyoutei">3</td><td class="prev">4<br>AAA</td><td class="dlt dn">↓−1</td></tr>
+      </tbody>
+    </table>
+    <p class="sec-note" style="margin-top:12px">
+      ▶ <b style="color:var(--kgreen)">態度の列</b> を見て。9教科中8教科がA（1学期は5つ）。手を挙げなくても、ここまで取れた。<br>
+      ▶ 残ったBは11個。そのうち <b>知識5つ・思考5つ・態度1つ</b>。── Bのほとんどが「テストで測る観点」に集まっている。<br>
+      ▶ 1学期は「Bを1つずつAに変える」だった。3学期は <b>「テストの点で知識と思考を取り返す」</b> に作戦が変わる。
+    </p>
+  </section>
+
+  <!-- ============ 思考・判断の正体 ============ -->
+  <section>
+    <div class="sec-head"><h2>「思考・判断・表現」の取り返しかた</h2><span class="en">KEY</span></div>
+    <p class="sec-note">▶ 2学期にいちばん減った観点。何で測られているかが分かれば、対策はシンプル。</p>
+
+    <div class="pixel-card green" style="margin:12px 0">
+      <p style="font-family:'DotGothic16',monospace;font-size:12.5px;line-height:1.9;color:var(--kink)">
+        「思考・判断・表現」は、主にこの3つで測られる。<br>
+        ① 定期テストの <b style="color:var(--kyellow)">【思】マークの問題</b>（応用・文章題・資料の読み取り・記述）<br>
+        ② ワークやレポートの <b style="color:var(--kyellow)">「理由を説明しなさい」「考察」</b><br>
+        ③ 実技教科の <b style="color:var(--kyellow)">作品カード・鑑賞の感想・振り返り</b>
+      </p>
+    </div>
+
+    <ol class="shy-list">
+      <li data-n="1"><b>テスト直しは【思】問題だけ別ノートに</b>：返ってきたテストの問題には観点マークがついている。<em>【思】の問題だけ</em> を集めて解き直すと、次のテストで同じ型が出たとき取れる。</li>
+      <li data-n="2"><b>記述は絶対に空欄にしない</b>：採点は部分点がある。<em>「〜だから」まで書けば1点、2点が返ってくる</em>。空欄は0点確定。</li>
+      <li data-n="3"><b>ワークの「説明しなさい」を自分の言葉で</b>：答えを写すと知識にはなるけど、思考の点にはならない。<em>1回は自分で書いてから</em> 答えを見る。</li>
+      <li data-n="4"><b>理科・社会は「なぜ？」を1行たす</b>：ノートの最後に <em>「なぜそうなるのか」</em> を1行。これが記述問題の練習になる。</li>
+      <li data-n="5"><b>美術の作品カードは「工夫3つ」</b>：作品が上手いかどうかより、<em>「なにを・なぜ・どう工夫したか」</em> を3つ書けるかが思考の評価。鑑賞の感想も同じ。</li>
+    </ol>
+  </section>
+
+  <!-- ============ 教科別 作戦 ============ -->
+  <section>
+    <div class="sec-head"><h2>3学期の 教科ごとの作戦</h2><span class="en">PLAN</span></div>
+    <p class="sec-note">▶ 9教科を「戻す3つ・守る4つ・伸ばす2つ」に分けて、力の入れどころをはっきりさせる。<br>▶ 3学期の通知表は <b>1年間の評定</b> にもつながる。ここで戻せば年度の成績に効く。</p>
+
+    <span class="grp back">▶ 戻す3つ（3 → 4 に戻す）</span>
+
+    <div class="plan-item up1">
+      <div class="plan-head"><span class="plan-name">英語　3 → 4　★最重要</span><span class="plan-goal">国際高校は英語が2倍</span></div>
+      <p class="plan-obs">▶ 下がったのは：<b>知識B</b>／ 思考・態度はAのまま。テスト 91→72→66 が原因<br>▶ 国際高校の入試は <b>英語だけ自校作成＋配点2倍</b>。ここが3年間の主戦場</p>
+      <p class="plan-do">
+        ・単語・文法の小テストを <b>毎回満点</b>（知識はここで積み上がる）<br>
+        ・定期テストの目標 <b>75点以上</b>（テスト分析ページの目標と同じ）<br>
+        ・音読課題は <b>家で録音→聞き返し</b> を続ける（態度Aキープ・リスニングの土台）<br>
+        ・<b>英検</b>：中1の3学期〜中2で <b>準2級</b>、中3で <b>2級</b> を目標に
+      </p>
+    </div>
+
+    <div class="plan-item up1">
+      <div class="plan-head"><span class="plan-name">保健体育　3 → 4</span><span class="plan-goal">知識Bを戻す</span></div>
+      <p class="plan-obs">▶ 下がったのは：<b>知識B・思考B</b>／ 原因は保健のペーパーテスト 87→63</p>
+      <p class="plan-do">
+        ・保健のテストは <b>教科書の太字＋ワーク1周</b> で80点台に戻る教科<br>
+        ・ワークの「理由を書く」問題を <b>自分の言葉で</b>（思考B対策）<br>
+        ・実技の振り返りシートに <b>「次の課題」</b> を1行（態度Aキープ）
+      </p>
+    </div>
+
+    <div class="plan-item up1">
+      <div class="plan-head"><span class="plan-name">美術　3 → 4</span><span class="plan-goal">思考B・態度Bを戻す</span></div>
+      <p class="plan-obs">▶ 下がったのは：<b>思考B・態度B</b>／ 知識（技能）はAのまま＝手は確か</p>
+      <p class="plan-do">
+        ・作品カードに <b>「工夫したところ3つ」＋「なぜそうしたか」</b> を必ず書く<br>
+        ・<b>アイデアスケッチ・下書き</b> も一緒に提出（過程が態度の証拠になる）<br>
+        ・提出は <b>期限の前日</b>。遅れゼロ
+      </p>
+    </div>
+
+    <span class="grp keep">▶ 守る4つ（いまの評定をキープ）</span>
+
+    <div class="plan-item top">
+      <div class="plan-head"><span class="plan-name">音楽　5 をキープ</span><span class="plan-goal">AAA維持</span></div>
+      <p class="plan-obs">▶ 弱点：<b>なし</b>／ 学年トップ3＋伴奏者。年度の評定5をねらえる</p>
+      <p class="plan-do">
+        ・ペーパーテストは引き続き <b>90点台</b><br>
+        ・歌・リコーダーの実技提出は <b>家で1回録音</b> してから<br>
+        ・鑑賞の感想は「なぜそう感じたか」まで（思考Aキープ）
+      </p>
+    </div>
+
+    <div class="plan-item top">
+      <div class="plan-head"><span class="plan-name">国語　4 をキープ → 5へ</span><span class="plan-goal">AAAの帯を90%超えへ</span></div>
+      <p class="plan-obs">▶ 2学期に <b>AAA</b> になった。1学期の美術・英語と同じ「あと数点で5」の位置</p>
+      <p class="plan-do">
+        ・テスト <b>85点以上</b> を続ける（2学期 82・84点）<br>
+        ・記述問題は <b>字数いっぱい</b> まで書く<br>
+        ・漢字小テストは連続満点
+      </p>
+    </div>
+
+    <div class="plan-item up2">
+      <div class="plan-head"><span class="plan-name">理科　4 をキープ</span><span class="plan-goal">思考Bを戻せば5も</span></div>
+      <p class="plan-obs">▶ 思考 A→B（テストの記述問題）。知識・態度はA。テストは 76→80 と上げている</p>
+      <p class="plan-do">
+        ・実験レポートの <b>考察を2行以上</b><br>
+        ・テストの【思】問題（グラフ・計算・理由）を <b>別ノートで解き直し</b><br>
+        ・態度Aになった振り返りの書き方は <b>そのまま続ける</b>
+      </p>
+    </div>
+
+    <div class="plan-item up2">
+      <div class="plan-head"><span class="plan-name">技術・家庭　4 をキープ</span><span class="plan-goal">知識Bを A に</span></div>
+      <p class="plan-obs">▶ 2学期に3→4。知識Bだけ残っている（テスト 72点）</p>
+      <p class="plan-do">
+        ・用語プリントは <b>テスト1週間前</b> から<br>
+        ・作品・レポートは <b>期限前</b> 提出を続ける<br>
+        ・知識がAになれば <b>5が見える</b> 教科
+      </p>
+    </div>
+
+    <span class="grp grow">▶ 伸ばす2つ（3 → 4 に上げる）</span>
+
+    <div class="plan-item up1">
+      <div class="plan-head"><span class="plan-name">数学　3 → 4</span><span class="plan-goal">知識B・思考Bを両方</span></div>
+      <p class="plan-obs">▶ 思考 A→B。テスト 77→67→64 と3回連続で下がった。態度はA</p>
+      <p class="plan-do">
+        ・<b>計算ミスつぶし</b>（さら本人の反省）：毎日計算10問＋見直し1周<br>
+        ・テストの <b>文章題・図形の記述</b> は途中式を書いて部分点を取る<br>
+        ・目標 <b>78点</b>（テスト分析ページと同じ）。80%を超えると知識A
+      </p>
+    </div>
+
+    <div class="plan-item up1">
+      <div class="plan-head"><span class="plan-name">社会　3 → 4</span><span class="plan-goal">知識B・思考Bを両方</span></div>
+      <p class="plan-obs">▶ 思考 A→B、態度 B→A。テスト 72→58→54。覚える量で決まる教科</p>
+      <p class="plan-do">
+        ・一問一答・地図・年表を <b>毎日5分</b>（知識B対策）<br>
+        ・資料の読み取り問題は <b>「資料のどこを見たか」</b> を書く練習（思考B対策）<br>
+        ・目標 <b>68点</b>。態度Aになったワークの取り組みはそのまま
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 特別活動 ============ -->
+  <section>
+    <div class="sec-head"><h2>2学期の さらの活躍</h2><span class="en">ACTIVITY</span></div>
+    <p class="sec-note">▶ 通知表の右半分「特別活動の記録」は、点数には出ない <b>さらの本当のすごさ</b> が書いてある。</p>
+    <div class="act">
+      <div class="a wide">
+        <div class="ic">🎹</div>
+        <div class="t">合唱コンクール　課題曲・自由曲 伴奏者</div>
+        <div class="s">クラスの2曲とも、ピアノ伴奏はさら。<br>恥ずかしがり屋の子が、全校の前で、クラス全員の歌を支えた。</div>
+      </div>
+      <div class="a">
+        <div class="ic">🏃</div>
+        <div class="t">体育委員</div>
+        <div class="s">1学期の国語係から、委員会へ。<br>役割が1つ大きくなった。</div>
+      </div>
+      <div class="a">
+        <div class="ic">💃</div>
+        <div class="t">ダンスパフォーマンス教室</div>
+        <div class="s">部活動は継続。<br>表現する場を持ち続けている。</div>
+      </div>
+    </div>
+    <div class="tori">
+      ▶ 伴奏者は、音楽の「主体的に学習に取り組む態度」の <b>最高の見える化</b>。<br>
+      　音楽が3→5にジャンプした理由の半分は、ここにある。<br>
+      ▶ そして「人前で話すのは苦手でも、<b>人前で弾くことはできる</b>」── さらの表現のしかたが、はっきり見えた2学期。
+    </div>
+  </section>
+
+  <!-- ============ 志望校 ============ -->
+  <section>
+    <div class="sec-head"><h2>志望校：都立国際高校</h2><span class="en">TARGET</span></div>
+    <p class="sec-note">▶ さらが目指す学校。目黒区駒場、三宿から近い。<b>「英語の学校」</b> と言っていい入試のしくみ。</p>
+    <div class="pixel-card purple" style="margin:12px 0">
+      <p style="font-family:'DotGothic16',monospace;font-size:12.5px;line-height:1.95;color:var(--kink)">
+        ▶ 学科：<b style="color:var(--kyellow)">国際学科</b>（＋IBコース）<br>
+        ▶ 一般入試：5教科。<b style="color:var(--kpink)">英語だけ自校作成問題で、配点は2倍</b>（リスニング含む50分）<br>
+        ▶ 学力検査700：調査書300（7:3）。換算内申は他の都立と同じ65点満点<br>
+        ▶ 合格の目安：<b style="color:var(--kyellow)">換算内申 59</b>／偏差値 64〜68<br>
+        ▶ 倍率（令和8年度）：一般 1.6倍・推薦 2.8倍<br>
+        ▶ 帰国生や多様な生徒が多く、<b style="color:var(--kyellow)">「じっくり型」でも居場所がある</b> 校風
+      </p>
+    </div>
+    <div class="chips" style="justify-content:flex-start">
+      <span class="chip pink">いま 47 → 目安 59（あと12）</span>
+      <span class="chip yellow">英語 3 → 5 が最短ルート</span>
+      <span class="chip green">伴奏者は推薦の自己PR材料</span>
+    </div>
+    <div class="tori" style="margin-top:12px">
+      ▶ 内申だけでなく、当日点でも <b>英語1教科が他の2教科ぶんの重さ</b>。<br>
+      　いま評定3・テスト66点の英語を、3年間で「いちばんの武器」に変える作戦になる。<br>
+      ▶ 推薦は倍率が高い。「人前で弾ける」「伴奏を引き受けた」は、<b>さらにしか書けない自己PR</b>。
+    </div>
+  </section>
+
+  <!-- ============ 都立ロードマップ ============ -->
+  <section>
+    <div class="sec-head"><h2>国際高校までのロードマップ</h2><span class="en">ROADMAP</span></div>
+    <p class="sec-note">▶ 都立高校の内申は <b>「中3の2学期評定」</b>が使われる。いまは土台づくりの時期。</p>
+
+    <div class="roadmap">
+      <div class="rm-row done">
+        <div class="rm-when">中1<br>1学期</div>
+        <div class="rm-what">
+          評定 <span class="num">32/45</span> ／ 換算内申 <span class="num">46/65</span><br>
+          ▶ 「Bを1つずつAに」からスタート
+        </div>
+      </div>
+      <div class="rm-row now">
+        <div class="rm-when">中1<br>2学期<br>（今）</div>
+        <div class="rm-what">
+          評定 <span class="num">32/45</span> ／ 換算内申 <span class="num">47/65</span><br>
+          <b>▶ 態度A 8教科・音楽5</b> ／ 課題は「テストで測る知識・思考」
+        </div>
+      </div>
+      <div class="rm-row mid">
+        <div class="rm-when">中1<br>3学期</div>
+        <div class="rm-what">
+          目標：評定 <span class="num">35</span>（戻す3つ）／ 換算内申 <span class="num">52</span><br>
+          <b>▶ 英語を4に戻す</b>。数学か社会も上がれば 36 → 換算 53
+        </div>
+      </div>
+      <div class="rm-row mid">
+        <div class="rm-when">中2<br>通年</div>
+        <div class="rm-what">
+          目標：評定 <span class="num">38〜40</span> ／ 換算内申 <span class="num">56〜58</span><br>
+          <b>▶ 英語 5・英検準2級</b>。中2の評定は受験相談で参考にされる
+        </div>
+      </div>
+      <div class="rm-row goal">
+        <div class="rm-when">中3<br>1学期</div>
+        <div class="rm-what">
+          目標：評定 <span class="num">40+</span> ／ 換算内申 <span class="num">58+</span><br>
+          <b>▶ 英検2級</b>。国際高校の説明会・文化祭へ。併願校も3校ほど見る
+        </div>
+      </div>
+      <div class="rm-row goal">
+        <div class="rm-when">中3<br>2学期<br>（決戦）</div>
+        <div class="rm-what">
+          <b>▶ 都立入試で使われる評定はここ！</b><br>
+          都立国際 ライン：換算内申 <span class="num">59</span>／偏差値 <span class="num">64〜68</span><br>
+          参考：新宿・駒場 <span class="num">58〜60</span>、北園 <span class="num">56</span>、目黒・広尾 <span class="num">49〜51</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ モチベーション ============ -->
+  <section>
+    <div class="moti">
+      <div style="position:absolute;right:14px;top:-40px">
+        <svg width="64" height="96" viewBox="0 0 16 24" id="rabbit-moti" class="hop-rabbit"></svg>
+      </div>
+      <h2>★ さらへ ★</h2>
+      <p>
+        まず、<b>音楽の「5」</b>。おめでとう。1学期はぜんぶBだった教科が、2学期はぜんぶA。テストは学年トップ3で、合唱コンクールでは <em>課題曲も自由曲も</em> さらの伴奏だった。人前で話すのは苦手でも、<b>人前で弾くことはできる</b>。それが、さらの表現のしかた。
+      </p>
+      <p>
+        それから、<b>「主体的に学習に取り組む態度」のAが 5つから8つ</b> になったこと。1学期に「手を挙げなくても、ノートと提出物と振り返りでAは取れる」って話をしたよね。それを <em>さらは4つの教科で証明した</em>。先生は、静かにがんばっている子をちゃんと見ている。
+      </p>
+      <p>
+        合計が32で同じだったのは、<b>テストの点が下がった分</b> が「知識」と「思考」に出たから。美術・保体・英語の3つが4から3になった。でもね、3教科とも <em>原因が1つにしぼれている</em>。英語と保体はテストの点、美術は作品カード。これは「戻せる」ってこと。
+      </p>
+      <p>
+        3学期の作戦は、1学期とちょっと違う。態度はもう取れているから、次は <b>「テストで測る力」</b>。さら自身が期末のあとに書いた「自分に合う勉強法を見つけたい」、ママが書いた「次は3週間前から」── その答えは、<em>【思】の問題の解き直し</em> と <em>記述を空欄にしないこと</em>。むずかしいことじゃない。
+      </p>
+      <p>
+        目標は <b>「戻す3つ」で評定35</b>。数学か社会がもう1つ上がれば36。そして、さらが行きたい <b>国際高校</b> は「英語の学校」。いま一番落ちている英語を、3年かけて <em>いちばんの武器</em> に変える──それが、ここからのいちばん大きな作戦。
+      </p>
+      <p>
+        でも、いちばん大事なのは数字じゃなくて、2学期にさらが見せた <em>「役割を引き受ける力」</em>。体育委員も、伴奏も。国際高校には、帰国生も、いろんな経験をした子もいる。静かにじっくり考える子の居場所がある学校だよ。それがあれば、3年後はぜんぜん心配いらない🌱
+      </p>
+      <p class="sig">— ママより、クロード分析つき</p>
+    </div>
+  </section>
+
+  <p class="foot">
+    ※ 換算内申・都立国際高校などのラインは <b>2026年度時点の目安</b>（市進・Vもぎ等の公表値）です。<br>
+    実際の入試制度・ボーダーは志望校決定時に最新情報を確認してください。<br>
+    ※ 観点別評価・評定の達成度％は通知表裏面の基準に基づく。<br>
+    ※ テストの点数は <a href="y1-t2-test.html" style="color:var(--kpurple)">2学期 中間＋期末テスト分析</a> より。
+  </p>
+
+  <div class="back-bottom">
+    <a class="back-link" href="../index.html">← 目次にもどる</a>
+  </div>
+
+</div>
+
+<script src="../assets/rabbit.js"></script>
+<script>
+  runDance('rabbit-hero', 'starBurst', 0);
+  staticRabbit('rabbit-moti', 'wink');
+  staticRabbit('float-rabbit-template', 'cheer');
+  staticRabbit('float-rabbit-template2', 'happy');
+</script>
+<script>
+/* ---- 解説動画とサイトBGMの衝突回避 ---- */
+(function(){
+  const v=document.querySelector('.vid video'), a=document.getElementById('bgmAudio'), btn=document.getElementById('bgmBtn');
+  if(!v) return;
+  document.querySelector('.vid').addEventListener('pointerdown', e=>e.stopPropagation());
+  if(!a||!btn) return;
+  let pausedByVideo=false;
+  v.addEventListener('play', ()=>{ if(!a.paused){ btn.click(); pausedByVideo=true; } });
+  const resume=()=>{ if(pausedByVideo){ pausedByVideo=false; btn.click(); } };
+  v.addEventListener('pause', resume); v.addEventListener('ended', resume);
+})();
+</script>
+</body>
+</html>
